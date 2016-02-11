@@ -1,0 +1,157 @@
+# Command Line Tools
+
+This repository contains several scripts for running MetaXcan's computations, and bulding support data. Most scripts are meant to be run from the command line, and expect command line arguments to control them.
+
+The actual **MetaXcan** computation depends on several support statistics. If you are using precomputed statistics from Im's lab (such as the ones from the [tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Command-Line-Tutorial)), you will only need to use **MetaXcan.py** or the underlying implementations **M03_betas.py** and **M04_zscores.csv**. If you have access to individual's dosage data in the supported formats, you can build support statistics more appropriate for your application.
+
+| **script** | **functionality** |
+| --- | --- |
+| **M00_prerequisites.py** | Filter down individual dosage data, and convert to supported 'PrediXcan' format. |
+| **M01_covariances_correlations.py** | Build SNP (related by transcriptome model) data covariance matrices. Correlation matrices optional. |
+| **M02_variances.py** | Build SNP dosage variance. Optional, and unused by current MetaXcan pipeline |
+| **M03_betas.py** | Take GWAS summary statistics in different formats, filter them to match precomputed statistics, and output GWAS' betas in a specific format supported by MetaXcan |
+| **M04_zscores.py** | Compute MetaXcan from betas (and support statistics) |
+| **Metaxcan.py**| Convenience wrapper for **M03_betas.py** and **M04_zscores.py** |
+| **PostProcessData.py** | Optional script that compares MetaXcan's results to PrediXcan's results |
+| **ProcessZScoreFolder.py** | Optional script that takes MetaXcan's results from a folder and geenrates qq-plots and Manhattan plots |
+
+There are some other undocumented scripts, but their implementation is too volatile and should be considered private. Feel free to use them anyways if they turn out to be helpful.
+
+Also, you might notice that most scripts support undocumented options. Same caveats apply.
+
+## M00_prequisites.py
+
+This tool filters dosage data according to population and snp criteria, so that posterior steps run on less data, thus faster. They can read/write to/from files in two formats:
+
+- [IMPUTE2](https://mathgen.stats.ox.ac.uk/impute/1000GP%20Phase%203%20haplotypes%206%20October%202014.html)
+- *PrediXcan* format, see below
+
+*PrediXcan* format is preferred by most tools in this repository, although some support *IMPUTE*.
+
+Suppported arguments are:
+
+| **Argument** | **Description** | **Example Value** <br> **[default]**|
+| --- | --- | --- |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--dosage_folder` | Folder where sample data is to be read from. | `data/dosage` |
+| `--snp_list` | GZipped text file containing whitelisted SNP's rsids, one per row. Every SNP not in this file will be excluded. | `data/whitelist.gz`  |
+| `--output_folder` | Folder were filtered data will be output | `samples` |
+|`--file_pattern` | Optional. Regular expression to identify dosage files in input folder, separating **chromosome** number in file name. Only used when (**IMPUTE** input format, **PrediXcan** output format). | `1000GP_Phase3_(.*)` |
+| `--population_filters` | Whitelisted values for population column value. | `EUR EAS` |
+| `--individual_filters` | Optional. Regular expression for filtering individual's IDs | `HG* NA2*`|
+| `--input_format` | Format that describes input data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> [`PrediXcan`] |
+| `--output_format` | Format that will be used for data output. Possible values are *IMPUTE* or *PrediXcan*. | `PrediXcan` <br> [`IMPUTE`] |
+
+## M01_covariances_correlations.py
+
+This script takes dosages in *PrediXcan* (see below) or *[IMPUTE2](https://mathgen.stats.ox.ac.uk/impute/1000GP%20Phase%203%20haplotypes%206%20October%202014.html)* formats, and figures out the covariance and/or correlation matrices between snp data, grouped according to transcriptome model. Output is a gzipped text file with each line holding a pairwise covariance/correlation value between two SNP's; they are labelled by gene to group them according to the transcriptome model.
+
+Some of this script's interface should be treated as 'private' because of implementation volatility. The following table shows the public interface:
+
+| **Argument** | **Description** | **Example Value** <br> **[default]**|
+| --- | --- | --- |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--weight_db` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
+| `--input_folder` | Path to folder containing SNP dosage data | `temp/filtered` |
+| `--correlations` | Optional flag. If passed in, will output correlation matrix. | *No Value needed* | 
+| `--correlation_output_folder` | Mandatory only if *correlation* is asked for. Path were correlation matrix will be output | `temp/cor` |
+| `--covariance_output_folder` | Folder were covariances will be written to | `temp/cov` |
+| `--input_format` | Format of input dosage data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> `PrediXcan` |
+| `--output_format` | Format of output dosage data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> `PrediXcan` |
+| `--min_maf_filter` | Optional. Ignore SNP's with frequencies below this value | `0.05` |
+| `--max_maf_filter` | Optional. Ignore SNP's with frequencies above this value | `0.95` |
+
+## M02_variances.py
+
+Nothing to see here, move along.
+
+Just kidding. This script was deprecated. It calculates SNP variances grouped by transcriptome model; so, it is sort of related to **M01_covariances_correlations.py**. Options are where to load dosage data from, which transcriptome model to use, and where to output the variances.
+
+## M03_betas.py
+
+This script exists as an adapter to different GWAS file formats. It can handle text files (maybe compressed) with tables of SNP GWAS data. Most of the options are concerned with identifying which column holds which data.
+
+Once columns are specified, it will read the files and:
+- Exclude any non-SNP data
+- Exclude any SNP's not in the transcriptome
+- Flip *beta* or *Odd Ratio* value if reference allele is the converse of what's identified by the transcriptome model
+
+The output are gzipped CSV's with the fixed format read by MetaXcan. See section below.
+
+At this moment, either [*beta*|*beta sign*|*Odd Ratio*], and *P-Value* columns are considered the minimum input requirement for MetaXcan to succeed. (Actually, some GWAS data have *zscore of beta*, that is sufficient too).
+
+*SNP*, *Effect Allele*, *Other/Reference Allele* are considered mandatory.
+
+| **Argument** | **Description** | **Example Value** <br> **[default]**|
+| --- | --- | --- |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--weight_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
+| `--output_folder` | Path were the processed files will be output. | `temp/beta_f` |
+| `--gwas_folder` | Path to the folder containing GWAS data | `data/GWAS` |
+| `--gwas_file_pattern` | Optional. Regular expression used to filter file names in the GWAS folder (for example, if log files are present). | `".*gz"` |
+| `--compressed` | Optional. Pass it if your files are gzipped compressed (most likely they are) | *No value* |
+| `--separator` | Optional. Specify which character separates column data. If any whitespace is the actual separator, don't specify it. |  `,`  <br> [Any whitespace]|
+| `--snp_column` | Name of column holding SNP data. | `SNP_ID` <br> [`SNP`] |
+| `--a1_column` | Name of column holding "other/reference" allele data. | `REFERENCE` <br> [`A1`] |
+| `--a2_column` | Name of column holding effect allele data. | `EFFECT` <br> [`A2`] |
+| `--or_column` | Name of column holding Odd Ratio data. | `OR` |
+| `--beta_column` | Name of column holding beta data. | `BETA` |
+| `--beta_sign_column` | Name of column holding sign of beta. | `direction` |
+| `--beta_zscore_column` | Name of column holding *zscore* of beta. | `Z` |
+| `--pvalue_column` | Name of column holding *p-values* data. | `P` |
+
+## M04_zscores.py
+
+This script holds the actual MetaXcan computation. It expects output as built from *M03_betas.py* (see section below on formats).
+
+| **Argument** | **Description** | **Example Value** <br> **[default]**|
+| --- | --- | --- |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--weight_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
+| `--covariance_folder` | Path to folder containing the covariance matrices for the SNP dosage and transcriptome. Expects output as built from *M01_covariances_correlations.py* | `temp/cov_eur` |
+| `--beta_folder` | Path to folder containing betas. Expects files as built by *M03_betas.py* | `temp/beta_f` |
+| `--output_file`| Path were the MetaXcan results will be output. | `results/zscores.csv` |
+
+## MetaXcan.py
+
+This script is a convenience wrapper around *M03_betas.py* and *M04_zscores.py*. It takes GWAS input data and outputs MetaXcan's association results. It has the same user interface as those scripts, with the single followng difference:
+-`--beta_folder`: unifies (*M03_betas.py*'s `--gwas_folder`) with (*M04_zscores.py*'s `--beta_folder`)
+
+
+# Supported File Formats
+
+## IMPUTEv2
+
+[IMPUTE2](https://mathgen.stats.ox.ac.uk/impute/1000GP%20Phase%203%20haplotypes%206%20October%202014.html) is supported at scripts that require allele dosage input data, such as *M00_prerequisites.py* and *M01_covariances_correlations.py*. This format specifies two files per chromosome: one for the marker information (such as its type) and another for the population dosage
+
+## PrediXcan format
+
+This is a format for a describing a population's allele dosages. It holds information in gzipped-compressed text files without a header, and each line holds the following information:
+
+```bash
+#chr number snp_id   #position #ref_allele #eff_allele #allele average #individual dosage data
+chr1        rs940550 88169     C           T           0.157057654076  [ ... ]
+```
+Seventh column and onward hold individual's allele dosage. These files should be accompanied by a **samples** text file describing individual's information such as:
+
+```bash
+ID  POP GROUP SEX
+123 GBR EUR   male
+...
+```
+
+## MetaXcan's input files
+
+*M04_zscores.csv* takes gzipped-compressed flat column table files as input. At its most basic level, it needs two columns:
+- snp id
+- zscore of beta
+So that a minimum input file could look like:
+
+```
+rsid      beta_z
+rs5746887 -0.91
+rs5748664 -0.20
+rs874836  -0.01
+...
+```
+
