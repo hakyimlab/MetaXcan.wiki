@@ -14,7 +14,7 @@ MetaXcan provides a desktop GUI for convenience and ease of use. This is an exam
 
 MetaXcan's command line might look hostile to a non technical user. We furnished a streamlined version of the MetaXcan process to be accessed from a local desktop GUI app.
 
-![Screen Shot](https://github.com/hakyimlab/MetaXcan/blob/master/working/manuscript/plots/gui.png)
+![Screen Shot](https://github.com/hakyimlab/MetaXcan/blob/master/manuscript/plots/gui.png)
 
 #Get The Sample data
 
@@ -45,12 +45,12 @@ You should see the main screen of the GUI app as in the previous screen shot. Th
 * Check "Beta" and "PValue" option (*SNP's Zscores* will be calculated from this columns in the example GWAS file)
 
 The GUI should look like:
-![Filled GUI](https://github.com/hakyimlab/MetaXcan/blob/master/working/manuscript/plots/GUI-example-options.png)
+![Filled GUI](https://github.com/hakyimlab/MetaXcan/blob/master/manuscript/plots/GUI-example-options.png)
 
 * hit "Run"
 
 When running, the GUI disables all options except for "QUIT", and "Run Button" transforms into a "Stop button", as in:
-![Running GUI](https://github.com/hakyimlab/MetaXcan/blob/master/working/manuscript/plots/GUI-example-running.png)
+![Running GUI](https://github.com/hakyimlab/MetaXcan/blob/master/manuscript/plots/GUI-example-running.png)
 
 The process should take a couple minutes to complete in a modern pc; once it finishes, the UI reenables itself to allow runs on different data. Note that the bottom GUI are displays a status log with the process' progress.
 
