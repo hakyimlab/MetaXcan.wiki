@@ -20,7 +20,7 @@ In order for MetaXcan to be able to parse the file, a user needs to specify **BE
 
 ```bash
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*assoc*"  --compressed \
---output_file /path/to/output
+--output_file /path/to/output \
 #GWAS format parameters
 --beta_column BETA --pvalue_column P  
 ```
@@ -37,7 +37,7 @@ Then, a user would have to set:
 
 ```bash
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz"  --compressed \
---output_file /path/to/output
+--output_file /path/to/output \
 #GWAS format parameters
 --beta_column effect --pvalue_column pvalue --snp_column snp --a1_column other_allele --a2_column effect_allele 
 ```
@@ -55,7 +55,7 @@ Then, to parse the files, the following would have to be set:
 
 ```bash
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz" \
---output_file /path/to/output
+--output_file /path/to/output \
 #GWAS format parameters
 --or_column OR --pvalue_column pvalue --snp_column OrigSNPName --a1_column Baseline --a2_column Effect \
 --separator ,
