@@ -47,6 +47,12 @@ These command line options mean:
 
 The previous command will run MetaXcan on the sample GWAS files (loaded from a default location), and produce a **zscores.csv** at a **results** folder (the default value for output).
 
+## Intermediate data
+
+MetaXcan produces a folder with intermediate, filtered, beta data each time it is run. In the example above, the information is saved to the default folder, which is `intermediate/beta`
+
+If you run again on different data, either you must delete this beta folder, or provide a specific one, such as in `--beta_folder my/filtered/betas`
+
 #Conclusion
 
 The previous steps showed how to use MetaXcan's command line tool. It relied on a specific set of rerence data; however, the reference data set might be useful for application to different GWAS's concerned with blood phenotypes.
