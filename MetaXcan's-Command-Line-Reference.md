@@ -117,6 +117,7 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 This script is a convenience wrapper around *M03_betas.py* and *M04_zscores.py*. It takes GWAS input data and outputs MetaXcan's association results. It has the same user interface as those scripts, with the single followng difference:
 -`--beta_folder`: unifies (*M03_betas.py*'s `--gwas_folder`) with (*M04_zscores.py*'s `--beta_folder`)
 
+This script will produce intermediate filtered beta files. If you run again with the exact same parameters, but on different GWAS data, you will have to either delete this intermediate beta folder, or specify a different one with `--beta_folder` argument.
 
 # Supported File Formats
 
