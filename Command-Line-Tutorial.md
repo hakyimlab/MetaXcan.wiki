@@ -37,7 +37,7 @@ If the download script didn't experience any errors, you are ready to go. Just t
 ```bash
 $ ./MetaXcan.py \
 --gwas_folder data/GWAS \
- --gwas_file_pattern ".*gz" \
+--gwas_file_pattern ".*gz" \
 --compressed \
 --beta_column BETA \
 --pvalue_column P \
