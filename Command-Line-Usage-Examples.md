@@ -54,7 +54,7 @@ rs58108140,1,10583,A,G,0.96099,0.08405,0.5265
 Then, to parse the files, the following would have to be set:
 
 ```bash
-$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz" \
+$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*csv" \
 --output_file /path/to/output \
 #GWAS format parameters
 --or_column OR --pvalue_column pvalue --snp_column OrigSNPName --a1_column Baseline --a2_column Effect \
