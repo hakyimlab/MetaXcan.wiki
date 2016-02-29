@@ -56,8 +56,8 @@ Some of this script's interface should be treated as 'private' because of implem
 | `--correlation_output` | Path were correlation matrix will be output. If not provided, will not output correlations. | `temp/cor/my_cor.txt.gz` [None] |
 | `--covariance_output` | Path were covariances matrix will be written to. Defaults to a name based on the transcriptome model name. | `temp/cov/my_cov.txt.gz` |
 | `--input_format` | Format of input dosage data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> `[PrediXcan]` |
-| `--min_maf_filter` | Optional. Ignore SNP's with frequencies below this value | `0.05` |
-| `--max_maf_filter` | Optional. Ignore SNP's with frequencies above this value | `0.95` |
+| `--min_maf_filter` | Optional. Ignore SNP's with frequencies below this value | `0.05` <br> [None] |
+| `--max_maf_filter` | Optional. Ignore SNP's with frequencies above this value | `0.95` <br> [None] |
 
 ## M02_variances.py
 
