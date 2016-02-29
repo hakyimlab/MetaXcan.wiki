@@ -53,9 +53,8 @@ Some of this script's interface should be treated as 'private' because of implem
 | `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
 | `--weight_db` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
 | `--input_folder` | Path to folder containing SNP dosage data | `temp/filtered` |
-| `--correlations` | Optional flag. If passed in, will output correlation matrix. | *No Value needed* | 
-| `--correlation_output_folder` | Mandatory only if *correlation* is asked for. Path were correlation matrix will be output | `temp/cor` |
-| `--covariance_output_folder` | Folder were covariances will be written to | `temp/cov` |
+| `--correlation_output` | Path were correlation matrix will be output. If not provided, will not output correlations. | `temp/cor/my_cor.txt.gz` [None] |
+| `--covariance_output` | Path were covariances matrix will be written to | `temp/cov/my_cov.txt.gz` |
 | `--input_format` | Format of input dosage data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> `PrediXcan` |
 | `--output_format` | Format of output dosage data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> `PrediXcan` |
 | `--min_maf_filter` | Optional. Ignore SNP's with frequencies below this value | `0.05` |
@@ -108,9 +107,11 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 | --- | --- | --- |
 | `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
 | `--weight_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
-| `--covariance_folder` | Path to folder containing the covariance matrices for the SNP dosage and transcriptome. Expects output as built from *M01_covariances_correlations.py* | `temp/cov_eur` |
+| `--covariance` | Path to file containing the covariance matrices for the SNP dosage and transcriptome. Expects output as built from *M01_covariances_correlations.py* | `temp/cov_eur/dgn.cov.txt.gz` |
 | `--beta_folder` | Path to folder containing betas. Expects files as built by *M03_betas.py* | `temp/beta_f` |
 | `--output_file`| Path were the MetaXcan results will be output. | `results/zscores.csv` |
+
+This script expects that the covariance file has information matching the genes and snps in the tissue transcriptome model. That is, if a tissue transcriptome model contains certain snps grouped under a gene, the covariance file should have a covariance matrix made of those same snps for that gene. Both parameters are independent, since you may have multiple covariances matching a transcriptome model, but calculated on different populations.
 
 ## MetaXcan.py
 
