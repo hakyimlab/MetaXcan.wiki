@@ -32,3 +32,15 @@ For example, snps for a given gene might have been present in different chromoso
 Transcriptome Models are taken to be the defining authority when grouping SNPS for a given Gene. All sort of errors will occur if a Covariance Matrix contains SNPS not present in the Weights for a gene's transcriptome model. So, if you are building custom Covariance Matrices, check that all SNP covariance entries for a gene have an SNP entry in the model.
 
 The converse is not necessary: that is, not all Transcriptome Model SNPS must be present in the covariance matrices. It is allowed for snp data to be missing from the covariance matrix (for example, if you wanted to remove rare variants).
+
+#General Issues
+
+## I get "SyntaxError: invalid syntax" when running MetaXcan
+
+Metaxcan works over Python 2.7. If you run with Ptyhon3, you are going to get syntax errors.
+
+## Results look really weird!
+
+All MetaXcan scripts assume that if an output exists, then it should log the finding and skip that calculation, so as to not overwrite previous results accidentally. So, if you run MetaXcan's scripts several times, you will have to either provide different paths for output arguments, or manually delete previous results.
+
+**MetaXcan.py** "builds intermediate data when running" (It is actually a thin wrapper over other scripts that have defined outputs). Namely, `--beta_folder` argument is a path were some statistics will be output.  This data is not erased when running again, since it is useful for diagnostics and contains some statistics used elsewhere in a MetaXcan's analysis. This has a side effect: if you run MetaXcan on different sets of data, but using a same intermediate folder, the preexisting intermediate data won't be regenerated. So, delete it by hand or use a different `beta_folder` argument on each run
