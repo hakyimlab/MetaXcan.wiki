@@ -11,7 +11,7 @@ When calculating ZScores, you might get an error as in:
 ### Uncontiguos SNP Entries
 
 ```
-Snp Covariance Entries for genes must be contiguous but %s was found in two different places in the file.
+Snp Covariance Entries for genes must be contiguous but [MY_GENE] was found in two different places in the file.
 ```
 
 MetaXcan covariance files are assumed to contain all SNP entries for a given gene in a contiguous matter, as in:
