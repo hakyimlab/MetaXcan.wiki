@@ -25,7 +25,7 @@ gene_2 snp_5 ...
 ```
 If this is not the case, then there might have been an error when generating the covariance file. 
 
-For example, snps for a given gene might have been present in different chromosome's files (for example, because of snp naming mismatch) when building the covariance. You can manually remove the sparse entries, but you might prefer to figure out why SNPs from different chromosomes are grouped in the hypothetical Transcriptome Model of this example.
+For example, snps for a given gene might have been present in different chromosome's files (for example, because of snp naming mismatch) when building the covariance. You can manually remove the sparse entries, but you might prefer to figure out why SNPs from different chromosomes are grouped in the hypothetical Transcriptome Model of this example. MetaXcan currently asusmes that 'cis' snps are relevant. 'Trans' locality is something we haven't finished analysing just yet.
 
 ### SNP entries in a Covariance File that are not present in the Transcriptome Model
 
@@ -35,11 +35,11 @@ The converse is not necessary: that is, not all Transcriptome Model SNPS must be
 
 #General Issues
 
-## I get "SyntaxError: invalid syntax" when running MetaXcan
+### I get "SyntaxError: invalid syntax" when running MetaXcan
 
-Metaxcan works over Python 2.7. If you run with Ptyhon3, you are going to get syntax errors.
+Metaxcan works over Python 2.7. If you run with Pyhon3, you are going to get syntax errors.
 
-## Results look really weird!
+### Results look really weird!
 
 All MetaXcan scripts assume that if an output exists, then it should log the finding and skip that calculation, so as to not overwrite previous results accidentally. So, if you run MetaXcan's scripts several times, you will have to either provide different paths for output arguments, or manually delete previous results.
 
