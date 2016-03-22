@@ -13,7 +13,10 @@ Each row will contain information for a successfully processed gene, formatted a
 * **zscore**: ZScore of MetaXcan's association
 * **pvalue**: p-value of MetaXcan's association
 * **pred_perf_R2**: Prediction performance of the transcriptome model's predicted expression on the reference transcriptome data, as listed in the transcriptome model
-* **VAR_g**: Variance of the gene's predicted expression
+* **VAR_g**: Variance of the gene's predicted expression, 
+calculated as *W' * G * W* 
+(where *W* is the vectorof SNP weights in a gene's model,
+*W'* is its transpose, and *G* is the covariance matrix)
 * **n**: number of snps from the GWAs that got used
 * **covariance_n**: number of SNPS in the covariance matrix
 * **model_n**: number of snps in the transcriptome model
