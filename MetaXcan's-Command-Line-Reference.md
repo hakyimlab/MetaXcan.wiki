@@ -37,7 +37,7 @@ Suppported arguments are:
 | `--snp_list` | GZipped text file containing whitelisted SNP's rsids, one per row. Every SNP not in this file will be excluded. | `data/whitelist.gz`  |
 | `--output_folder` | Folder were filtered data will be output | `samples` |
 |`--file_pattern` | Optional. Regular expression to identify dosage files in input folder, separating **chromosome** number in file name. Only used when (**IMPUTE** input format, **PrediXcan** output format). | `1000GP_Phase3_(.*)` |
-| `--population_filters` | Whitelisted values for population column value. | `EUR EAS` |
+| `--population_group_filters` | Whitelisted values for group column value in sample file. | `EUR EAS` |
 | `--individual_filters` | Optional. Regular expression for filtering individual's IDs | `HG* NA2*`|
 | `--input_format` | Format that describes input data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> [`PrediXcan`] |
 | `--output_format` | Format that will be used for data output. Possible values are *IMPUTE* or *PrediXcan*. | `PrediXcan` <br> [`IMPUTE`] |
