@@ -181,6 +181,7 @@ $ MetaMany.py  \
     --covariance_directory GTEx-2016-02-29/covariances/0.5/ \
     --output_directory results \
     GTEx-20
+```
 
 # Supported File Formats
 
