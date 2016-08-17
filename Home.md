@@ -1,1 +1,10 @@
+# Welcome!
+
 Here you will find several articles that might help you getting up and running, or troubleshoot common issues.
+
+# Release Notes
+
+## [0.3](https://github.com/hakyimlab/MetaXcan/tree/v0.3)
+- Fixed bug fore **--zscore_column** parameter, where signs wouldn't be flipped when GWAS and transcriptome model didn't agree on effect allele.
+- Support for new PredictDB database format. (more info on this soon)
+- New output parameters: prediction performance pvalue, prediction performance qvalue, MetaXcan association effect size.
