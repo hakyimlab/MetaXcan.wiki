@@ -38,7 +38,7 @@ Download [example data](https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample
 into `\software` subfolder in the metaxcan folder,
 and uncompress it (for example, by using [7-zip](http://www.7-zip.org/download.html))
 
-You can then run it by typing the following command:
+You can then run it by typing the following command at the MetaXcan project folder:
 
 ```PowerShell
 python .\MetaXcan.py `
