@@ -17,15 +17,14 @@ MetaXcan's command line implementation is flexible in the input format. That is,
 This page shows a sample usage and setup.
 
 #Get Sample data
-
-This example runs on specific example data. 
-If you have not done this previously, you can download example data using a specific bash script in MEtaXcan's repository:
+ 
+If you have not done this previously, you can download example data by executing the following:
 
 ```bash
 $ cd MetaXcan/working/software     # or wathever you downloaded MetaXcan Software
-$ ./build_minimal_example_data.sh  # will download stuff
+$ wget https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample_data/sample_data.tar.gz
+$ tar -xzvpf sample_data.tar.gz
 ```
-
 This will download a sample GWAS study and a set of genetic reference data for MetaXcan to run. In this case, a transcriptome model built from Depressive Genes and Network whole blood samples, and SNP covariance matrices built from Thousand Genomes samples.
 
 Naturally, you don't need to download these files every time you run MetaXcan.
@@ -37,7 +36,7 @@ If the download script didn't experience any errors, you are ready to go. Just t
 ```bash
 $ ./MetaXcan.py \
 --weight_db_path data/DGN-WB_0.5.db \
---covariance intermediate/cov/covariance.txt.gz \
+--covariance data/covariance.DGN-WB_0.5.txt.gz \
 --gwas_folder data/GWAS \
 --gwas_file_pattern ".*gz" \
 --compressed \
@@ -58,7 +57,6 @@ These command line options mean:
 * *--compressed* This options tells that the input files are in gzip compressed form.
 * *--output_file* Path where results will be saved to.
 
-
 The previous command will run MetaXcan on the sample GWAS files (loaded from a default location), and produce a **zscores.csv** at a **results** folder (the default value for output).
 
 ## Intermediate data
@@ -66,6 +64,11 @@ The previous command will run MetaXcan on the sample GWAS files (loaded from a d
 MetaXcan produces a folder with intermediate, filtered, beta data each time it is run. In the example above, the information is saved to the default folder, which is `intermediate/beta`
 
 If you run again on different data, either you must delete this beta folder, or provide a specific one, such as in `--beta_folder my/filtered/betas`
+
+## Parameter defaults
+
+MetaXcan supports several command line parameters not shown here, to accomodate for different GWAS formats.
+For example, it assumes by default that `A1` is the `effect_allele_column`, and `A2` is the `non_effect_allele_column`. If your GWAS has different names for those columns, you can specify them using those arguments.
 
 #Conclusion
 
