@@ -87,7 +87,7 @@ At this moment, either [*beta*|*beta sign*|*Odd Ratio*], and *P-Value* columns a
 | `--output_folder` | Path were the processed files will be output. | `temp/beta_f` |
 | `--gwas_folder` | Path to the folder containing GWAS data | `data/GWAS` |
 | `--gwas_file_pattern` | Optional. Regular expression used to filter file names in the GWAS folder (for example, if log files are present). | `".*gz"` |
-| `--compressed` | Optional. Pass it if your files are gzipped compressed (most likely they are) | *No value* |
+| `--compressed_gwas` | Optional. Pass it if your GWAMA files are gzipped compressed (most likely they are) | *No value* |
 | `--separator` | Optional. Specify which character separates column data. If any whitespace is the actual separator, don't specify it. |  `,`  <br> [Any whitespace]|
 | `--snp_column` | Name of column holding SNP data. | `SNP_ID` <br> [`SNP`] |
 | `--non_effect_allele_column` | Name of column holding "other/non effect" allele data. | `REFERENCE` <br> [`A2`] |
