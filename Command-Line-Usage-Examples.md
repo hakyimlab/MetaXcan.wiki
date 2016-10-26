@@ -21,8 +21,10 @@ In order for MetaXcan to be able to parse the file, a user needs to specify **BE
 ```bash
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*assoc*"  --compressed \
 --output_file /path/to/output \
-#GWAS format parameters
---beta_column BETA --pvalue_column P  
+#GWAS format parameters 
+--effect_allele_column A1 \
+--non_effect_allele_column A2 \
+--beta_column BETA --pvalue_column P  \
 ```
 # MAGIC consortium.
 
@@ -39,7 +41,11 @@ Then, a user would have to set:
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz"  --compressed \
 --output_file /path/to/output \
 #GWAS format parameters
---beta_column effect --pvalue_column pvalue --snp_column snp --a1_column other_allele --a2_column effect_allele 
+--beta_column effect \
+--pvalue_column pvalue \
+--snp_column snp \
+--effect_allele_column effect_allele
+--non_effect_allele_column other_allele 
 ```
 
 # Example CSV
@@ -57,6 +63,10 @@ Then, to parse the files, the following would have to be set:
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*csv" \
 --output_file /path/to/output \
 #GWAS format parameters
---or_column OR --pvalue_column pvalue --snp_column OrigSNPName --a1_column Baseline --a2_column Effect \
+--or_column OR \
+--pvalue_column pvalue \
+--snp_column OrigSNPName \
+--non_effect_allele_column Baseline \
+--effect_allele_column Effect \
 --separator ,
 ```
