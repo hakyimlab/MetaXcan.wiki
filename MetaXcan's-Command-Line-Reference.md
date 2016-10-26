@@ -90,8 +90,8 @@ At this moment, either [*beta*|*beta sign*|*Odd Ratio*], and *P-Value* columns a
 | `--compressed` | Optional. Pass it if your files are gzipped compressed (most likely they are) | *No value* |
 | `--separator` | Optional. Specify which character separates column data. If any whitespace is the actual separator, don't specify it. |  `,`  <br> [Any whitespace]|
 | `--snp_column` | Name of column holding SNP data. | `SNP_ID` <br> [`SNP`] |
-| `--a1_column` | Name of column holding "other/reference" allele data. | `REFERENCE` <br> [`A1`] |
-| `--a2_column` | Name of column holding effect allele data. | `EFFECT` <br> [`A2`] |
+| `--non_effect_allele_column` | Name of column holding "other/non effect" allele data. | `REFERENCE` <br> [`A2`] |
+| `--effect_allele_column` | Name of column holding effect allele data. | `EFFECT` <br> [`A1`] |
 | `--or_column` | Name of column holding Odd Ratio data. | `OR` |
 | `--beta_column` | Name of column holding beta data. | `BETA` |
 | `--beta_sign_column` | Name of column holding sign of beta. | `direction` |
@@ -176,8 +176,8 @@ $ MetaMany.py  \
     --se_column se \
     --frequency_column maf \
     --snp_column markername \
-    --a1_column effect_allele \
-    --a2_column other_allele\
+    --effect_allele_column effect_allele \
+    --non_effect_column other_allele\
     --covariance_directory GTEx-2016-02-29/covariances/0.5/ \
     --output_directory results \
     GTEx-20
