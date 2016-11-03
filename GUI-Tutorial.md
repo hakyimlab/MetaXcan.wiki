@@ -21,7 +21,7 @@ MetaXcan's command line might look hostile to a non technical user. We furnished
 This example runs on specific example data. 
 If you have not done this previously, you can download example data from [this place](https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample_data/sample_data.tar.gz).
 
-It can also be done fro mthe command line:
+As an example, from an UNIX command line:
 ```bash
 $ cd MetaXcan/working/software     # or wathever you downloaded MetaXcan Software
 $ wget https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample_data/sample_data.tar.gz
