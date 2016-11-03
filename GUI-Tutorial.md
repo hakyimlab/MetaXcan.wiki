@@ -14,19 +14,21 @@ MetaXcan provides a desktop GUI for convenience and ease of use. This is an exam
 
 MetaXcan's command line might look hostile to a non technical user. We furnished a streamlined version of the MetaXcan process to be accessed from a local desktop GUI app.
 
-![Screen Shot](https://github.com/hakyimlab/MetaXcan/blob/master/manuscript/plots/gui.png)
+![Screen Shot](https://github.com/hakyimlab/MetaXcan/blob/master/software/doc/gui_clean.jpg)
 
 #Get The Sample data
 
 This example runs on specific example data. 
-If you have not done this previously, you can download example data using a specific bash script in MetaXcan's repository:
+If you have not done this previously, you can download example data from [this place](https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample_data/sample_data.tar.gz).
 
+It can also be done fro mthe command line:
 ```bash
 $ cd MetaXcan/working/software     # or wathever you downloaded MetaXcan Software
-$ ./build_minimal_example_data.sh  # will download stuff
+$ wget https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample_data/sample_data.tar.gz
+$ tar -xzvpf sample_data.tar.gz
 ```
 
-This script will download a sample GWAS study and a set of genetic reference data for MetaXcan to run. In this case, a transcriptome model built from Depressive Genes and Network whole blood samples, and SNP covariance matrices built from Thousand Genomes samples.
+In this case, sample data covers a transcriptome model built from Depressive Genes and Network whole blood samples, and SNP covariance matrices built from Thousand Genomes samples.
 
 Naturally, you don't need to download these files every time you run MetaXcan.
 
@@ -50,9 +52,11 @@ The GUI should look like:
 * hit "Run"
 
 When running, the GUI disables all options except for "QUIT", and "Run Button" transforms into a "Stop button", as in:
-![Running GUI](https://github.com/hakyimlab/MetaXcan/blob/master/manuscript/plots/GUI-example-running.png)
+![Running GUI](https://github.com/hakyimlab/MetaXcan/blob/master/software/doc/gui_running.jpg)
 
 The process should take a couple minutes to complete in a modern pc; once it finishes, the UI reenables itself to allow runs on different data. Note that the bottom GUI are displays a status log with the process' progress.
+
+![GUI finished](https://github.com/hakyimlab/MetaXcan/blob/master/software/doc/gui_run.jpg)
 
 *Note that the GUI creates some intermediate files when performing calculations. If you run again, the GUI will warn you if it finds preexisting intermediate files, and ask you if you want them deleted. This deletion cannot be undone.*
 
