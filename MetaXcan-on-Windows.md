@@ -42,12 +42,10 @@ You can then run it by typing the following command at the MetaXcan project fold
 
 ```PowerShell
 python .\MetaXcan.py `
---beta_folder intermediate\beta `
---weight_db_path data\DGN-WB_0.5.db `
+--model_db_path data\DGN-WB_0.5.db `
 --covariance data\covariance.DGN-WB_0.5.txt.gz `
 --gwas_folder data\GWAS `
 --gwas_file_pattern ".*gz" `
---compressed `
 --beta_column BETA `
 --pvalue_column P `
 --output_file results\test.csv
