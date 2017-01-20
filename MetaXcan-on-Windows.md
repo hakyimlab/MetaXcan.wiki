@@ -50,6 +50,3 @@ python .\MetaXcan.py `
 --pvalue_column P `
 --output_file results\test.csv
 ```
-Output should look like:
-
-![Screen Shot](https://github.com/hakyimlab/MetaXcan/blob/master/manuscript/plots/metaxcan_windows.png)
