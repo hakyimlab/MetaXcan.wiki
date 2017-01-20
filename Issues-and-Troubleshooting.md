@@ -37,6 +37,7 @@ $ pyenv local 2.7.10
 ```
 $ pip install numpy
 $ pip install scipy
+$ pip install pandas
 ```
 
 ###That's it!
