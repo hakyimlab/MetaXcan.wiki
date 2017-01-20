@@ -25,7 +25,7 @@ gene_2 snp_5 ...
 ```
 If this is not the case, then there might have been an error when generating the covariance file. 
 
-For example, snps for a given gene might have been present in different chromosome's files (for example, because of snp naming mismatch) when building the covariance. You can manually remove the sparse entries, but you might prefer to figure out why SNPs from different chromosomes are grouped in the hypothetical Transcriptome Model of this example. MetaXcan currently asusmes that 'cis' snps are relevant. 'Trans' locality is something we haven't finished analysing just yet.
+For example, snps for a given gene might have been present in different chromosome's files (for example, because of snp naming mismatch) when building the covariance. You can manually remove the sparse entries, but you might prefer to figure out why SNPs from different chromosomes are grouped in the hypothetical Transcriptome Model of this example. MetaXcan currently assumes that 'cis' snps are relevant. 'Trans' locality is something we haven't finished analising just yet.
 
 ### SNP entries in a Covariance File that are not present in the Transcriptome Model
 
@@ -41,6 +41,5 @@ Metaxcan works over Python 2.7. If you run with Pyhon3, you are going to get syn
 
 ### Results look really weird!
 
-All MetaXcan scripts assume that if an output exists, then it should log the finding and skip that calculation, so as to not overwrite previous results accidentally. So, if you run MetaXcan's scripts several times, you will have to either provide different paths for output arguments, or manually delete previous results.
+All MetaXcan scripts assume that if an output exists, then it should log the finding and skip that calculation, so as to not overwrite previous results accidentally. So, if you run MetaXcan's scripts several times, you will have to either provide different paths for output arguments, or manually delete previous results, or pass the "--overwrite" option.
 
-**MetaXcan.py** "builds intermediate data when running" (It is actually a thin wrapper over other scripts that have defined outputs). Namely, `--beta_folder` argument is a path were some statistics will be output.  This data is not erased when running again, since it is useful for diagnostics and contains some statistics used elsewhere in a MetaXcan's analysis. This has a side effect: if you run MetaXcan on different sets of data, but using a same intermediate folder, the preexisting intermediate data won't be regenerated. So, delete it by hand or use a different `beta_folder` argument on each run
