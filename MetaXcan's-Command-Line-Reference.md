@@ -12,8 +12,7 @@ The actual **MetaXcan** computation depends on several support statistics. If yo
 | **M03_betas.py** | Take GWAS summary statistics in different formats, filter them to match precomputed statistics, and output GWAS' betas in a specific format supported by MetaXcan |
 | **M04_zscores.py** | Compute MetaXcan from betas (and support statistics) |
 | **Metaxcan.py**| Convenience wrapper for **M03_betas.py** and **M04_zscores.py** |
-| **PostProcessData.py** | Optional script that compares MetaXcan's results to PrediXcan's results |
-| **ProcessZScoreFolder.py** | Optional script that takes MetaXcan's results from a folder and geenrates qq-plots and Manhattan plots |
+| **MetaMany.py**| Convenience wrapper for **M03_betas.py** and **M04_zscores.py**, that runs MetaXcan on a GWAS using different models and covariances sequentially. |
 
 There are some other undocumented scripts, but their implementation is too volatile and should be considered private. Feel free to use them anyways if they turn out to be helpful.
 
@@ -83,11 +82,10 @@ At this moment, either [*beta*|*beta sign*|*Odd Ratio*], and *P-Value* columns a
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
 | `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
-| `--weight_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
+| `--model_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
 | `--output_folder` | Path were the processed files will be output. | `temp/beta_f` |
 | `--gwas_folder` | Path to the folder containing GWAS data | `data/GWAS` |
 | `--gwas_file_pattern` | Optional. Regular expression used to filter file names in the GWAS folder (for example, if log files are present). | `".*gz"` |
-| `--compressed_gwas` | Optional. Pass it if your GWAMA files are gzipped compressed (most likely they are) | *No value* |
 | `--separator` | Optional. Specify which character separates column data. If any whitespace is the actual separator, don't specify it. |  `,`  <br> [Any whitespace]|
 | `--snp_column` | Name of column holding SNP data. | `SNP_ID` <br> [`SNP`] |
 | `--non_effect_allele_column` | Name of column holding "other/non effect" allele data. | `REFERENCE` <br> [`A2`] |
@@ -95,7 +93,7 @@ At this moment, either [*beta*|*beta sign*|*Odd Ratio*], and *P-Value* columns a
 | `--or_column` | Name of column holding Odd Ratio data. | `OR` |
 | `--beta_column` | Name of column holding beta data. | `BETA` |
 | `--beta_sign_column` | Name of column holding sign of beta. | `direction` |
-| `--beta_zscore_column` | Name of column holding *zscore* of beta. | `Z` |
+| `--zscore_column` | Name of column holding *zscore* of beta. | `Z` |
 | `--pvalue_column` | Name of column holding *p-values* data. | `P` |
 
 ## M04_zscores.py
@@ -105,7 +103,7 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
 | `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
-| `--weight_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
+| `--model_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
 | `--covariance` | Path to file containing the covariance matrices for the SNP dosage and transcriptome. Expects output as built from *M01_covariances_correlations.py* | `temp/cov_eur/dgn.cov.txt.gz` |
 | `--beta_folder` | Path to folder containing betas. Expects files as built by *M03_betas.py* | `temp/beta_f` |
 | `--output_file`| Path were the MetaXcan results will be output. | `results/zscores.csv` |
@@ -129,12 +127,13 @@ MetaMany was written to simplify the execution of multiple MetaXcan runs where t
 interested in looking at multiple tissues. In order to facilitate this in the most convenient
 manner, MetaMany's argument set is slightly different than those of the regular program:
 
-#### --weight_db_path doesn't exist in MetaMany
+#### --model_db_path doesn't exist in MetaMany
  
 Unlike MetaXcan proper, the user points directly to one or more weight databases
 directly on the command line with no argument prefix. The program will iterate over each of these
 in serial fashion and perform the same analysis that would have been performed had the user done
-each individually using MetaXcan. 
+each individually using MetaXcan. The matching covariance file will be inferred from the file name,
+and you can customize the relationship between covariance file name and model file name.
 
 #### --covariance is now --covariance_directory in MetaMany
 
@@ -145,16 +144,16 @@ MetaMany strips the tissue database filename of the ".db" extension and replaces
 
 #### --output_file is now --output_directory in MetaMany
 
-Rersults are written to the directory specified by --output_directory under the filename similar to
+Results are written to the directory specified by --output_directory under the filename similar to
 the tissue database where the ".db" extension is replaced by ".csv". 
 
 ### MetaMany Important Note
 
-This script is based on MetaXcan.py, with chances necessary for running the anlaysis over multiple 
+This script is based on MetaXcan.py, with chances necessary for running the analysis over multiple 
 tissues in serial fashion. In order for this script to work, there is a major assumption about the 
 file arrangement of the tissue databases and covariates:
 
-**Databases and covariates must be named identically except for extensions (as can be seen in the 
+**Databases and covariances must be named identically except for extensions (as can be seen in the 
 current version of the GTEX tissue databases). The script allows for separate directories for
 each of the two types of data, but they must be named identically up to a certain point. For 
 instance, CrossTissue_elasticNet0_0.5.db has a corresponding covariance file named 
