@@ -1,6 +1,6 @@
 Metaxcan command line tool needs users to enter information concerning the format of the GWAS input files.
 
-Here are some examples of fore common GWAS data.
+Here are some examples for common GWAS data. This commands are incomplete in the sense that they still lack the selection of prediction model and covariance; they are concerned with exemplifying how to process a GWAS file.
 
 Bear in mind that MetaXcan needs to figure out the Z-score of GWAS betas; so, in most cases, it would need a **p-value** and either of the following: **beta**, **beta sign**, or **odd ratio**. Some GWAS files already include the ZScore, so only that is needed.
 
@@ -19,7 +19,7 @@ These GWAS files are gzip compressed and have a header and look similar to:
 In order for MetaXcan to be able to parse the file, a user needs to specify **BETA** columns and **P** columns. The arguments
 
 ```bash
-$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*assoc*"  --compressed \
+$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*assoc*"  \
 --output_file /path/to/output \
 #GWAS format parameters 
 --effect_allele_column A1 \
@@ -38,7 +38,7 @@ rs10    a       c       .123    1.23e-03 1.23e-02 .9999
 Then, a user would have to set:
 
 ```bash
-$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz"  --compressed \
+$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz"   \
 --output_file /path/to/output \
 #GWAS format parameters
 --beta_column effect \
