@@ -107,15 +107,14 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 | `--covariance` | Path to file containing the covariance matrices for the SNP dosage and transcriptome. Expects output as built from *M01_covariances_correlations.py* | `temp/cov_eur/dgn.cov.txt.gz` |
 | `--beta_folder` | Path to folder containing betas. Expects files as built by *M03_betas.py* | `temp/beta_f` |
 | `--output_file`| Path were the MetaXcan results will be output. | `results/zscores.csv` |
+| `--overwrite` | Overwrite the resulting file if it already exists. | |
 
 This script expects that the covariance file has information matching the genes and snps in the tissue transcriptome model. That is, if a tissue transcriptome model contains certain snps grouped under a gene, the covariance file should have a covariance matrix made of those same snps for that gene. Both parameters are independent, since you may have multiple covariances matching a transcriptome model, but calculated on different populations.
 
 ## MetaXcan.py
 
-This script is a convenience wrapper around *M03_betas.py* and *M04_zscores.py*. It takes GWAS input data and outputs MetaXcan's association results. It has the same user interface as those scripts, with the single followng difference:
--`--beta_folder`: unifies (*M03_betas.py*'s `--gwas_folder`) with (*M04_zscores.py*'s `--beta_folder`)
+This script is a convenience wrapper around *M03_betas.py* and *M04_zscores.py*. It takes GWAS input data and outputs MetaXcan's association results. It has the same user interface as those scripts.
 
-This script will produce intermediate filtered beta files. If you run again with the exact same parameters, but on different GWAS data, you will have to either delete this intermediate beta folder, or specify a different one with `--beta_folder` argument.
 
 ## MetaMany
 
