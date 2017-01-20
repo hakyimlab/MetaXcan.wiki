@@ -8,8 +8,6 @@ ENSG00000150938,CRIM1,-4.19069760413,-0.231471478373,2.78098095601e-05,0.0983344
 
 Each row will contain information for a successfully processed gene, formatted as:
 
-* **gene**: a gene's id: as listed in the Tissue Transcriptome model. 
-Ensemble Id for some, while some others (mainly DGN Whole Blood) provide [Genquant](http://www.gencodegenes.org/)'s gene name
 * gene: a gene's id: as listed in the Tissue Transcriptome model.
 Ensemble Id for some, while some others (mainly DGN Whole Blood) provide [Genquant](http://www.gencodegenes.org/)'s gene name
 * gene_name: gene name as listed by the Transcriptome Model, generally extracted from Genquant
