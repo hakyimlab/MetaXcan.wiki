@@ -11,8 +11,8 @@ MetaXcan calculation was optimized.
 We observed runtime decreases between 30% and 60%.
 Many command line argument changes.
 
-*"--weight_db_path" changed to "--model_db_path" in MetaXcan.py, M03_betas.py, M04_zscores.py, MetaMany.py
-*MetaXcan no longer writes intermediate statistics, and now works entirely in memory.
+* "--weight_db_path" changed to "--model_db_path" in MetaXcan.py, M03_betas.py, M04_zscores.py, MetaMany.py
+* MetaXcan no longer writes intermediate statistics, and now works entirely in memory.
  This means that the "--beta_folder" in MetaXcan.py is no longer available.
 If you need these stats, they are still available from M03_betas.py.
 * "--compressed_gwas" argument was dropped. Now gzip compression or flat file status is inferred from the file name.
