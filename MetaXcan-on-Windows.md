@@ -1,7 +1,7 @@
 #Setting up MetaXcan and running the example
 
 MetaXcan stands on the shoulders of giants: it is built upon
-[Python 2.7](https://www.python.org/), [numpy](http://www.numpy.org/), and [scipy](http://www.scipy.org/).
+[Python 2.7](https://www.python.org/), pandas, [numpy](http://www.numpy.org/), and [scipy](http://www.scipy.org/).
 The easiest way to install these prerequisites in Windows is via [Conda](http://conda.pydata.org/docs/).
 
 The following explains how to install and run MetaXcan using conda on a clean system; 
