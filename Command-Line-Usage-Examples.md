@@ -19,7 +19,8 @@ These GWAS files are gzip compressed and have a header and look similar to:
 In order for MetaXcan to be able to parse the file, a user needs to specify **BETA** columns and **P** columns. The arguments
 
 ```bash
-$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*assoc*"  \
+$ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*assoc*" \
+--model_db_path my_model.db --covariance my_covariance.txt.gz \
 --output_file /path/to/output \
 #GWAS format parameters 
 --effect_allele_column A1 \
@@ -39,6 +40,7 @@ Then, a user would have to set:
 
 ```bash
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz"   \
+--model_db_path my_model.db --covariance my_covariance.txt.gz \
 --output_file /path/to/output \
 #GWAS format parameters
 --beta_column effect \
@@ -61,6 +63,7 @@ Then, to parse the files, the following would have to be set:
 
 ```bash
 $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*csv" \
+--model_db_path my_model.db --covariance my_covariance.txt.gz \
 --output_file /path/to/output \
 #GWAS format parameters
 --or_column OR \
