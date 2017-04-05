@@ -44,7 +44,7 @@ $ ./MetaXcan.py --gwas_folder /path/to/my/files --gwas_file_pattern ".*gz"   \
 --beta_column effect \
 --pvalue_column pvalue \
 --snp_column snp \
---effect_allele_column effect_allele
+--effect_allele_column effect_allele \
 --non_effect_allele_column other_allele 
 ```
 
