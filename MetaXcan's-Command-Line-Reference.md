@@ -161,9 +161,9 @@ CrossTissue_elasticNet0_0.5.cov.txt.gz.**
 ### Example MetaMany Statement
 
 The following command line would perform typical MetaXcan analysis on for the output in GWAS_Results 
-for each of the tissues starting with TW_Brain_ inside the GTEx-2016-02-29 directory. It will look
-inside the directory GTEx-2016-02-29/covariances/0.5 for appropriate covariance files for each 
-of the databases. Results would be written to the directory, results, with similar file names as each
+for each of the tissues starting with TW_Brain_ inside the `GTEx-2016-02-29` directory. It will look
+inside the directory `GTEx-2016-02-29/covariances/0.5/` for appropriate covariance files for each 
+of the databases (the default behavior is to have the covariances in the same folder, in such a case the covariance argument is not needed). Results would be written to the directory, results, with similar file names as each
 of the corresponding databases. 
 
 ```bash
@@ -178,7 +178,7 @@ $ MetaMany.py  \
     --non_effect_column other_allele\
     --covariance_directory GTEx-2016-02-29/covariances/0.5/ \
     --output_directory results \
-    GTEx-20
+    GTEx-2016-02-29/TW_Brain_*.DB
 ```
 
 # Supported File Formats
