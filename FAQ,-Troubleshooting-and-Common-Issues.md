@@ -43,3 +43,7 @@ Metaxcan works over Python 2.7. If you run with Pyhon3, you are going to get syn
 
 All MetaXcan scripts assume that if an output exists, then it should log the finding and skip that calculation, so as to not overwrite previous results accidentally. So, if you run MetaXcan's scripts several times, you will have to either provide different paths for output arguments, or manually delete previous results, or pass the "--overwrite" option.
 
+### I get the following warning: `DtypeWarning: Columns () have mixed types. Specify dtype option on import or set low_memory=False.`
+
+This happens when pandas, a dependency library, is parsing a data set (such as a GWAS) that contains a mix of heterogeneous values such as strings and numbers. An example of this is a column that contains mostly numeric values, but also some missing values coded as `.` or `NA`. It could also be caused by ill-formatted  GWAS files. Please check if this is the case, and if not, let us know and we'll look into it.
+
