@@ -45,5 +45,7 @@ All MetaXcan scripts assume that if an output exists, then it should log the fin
 
 ### I get the following warning: `DtypeWarning: Columns () have mixed types. Specify dtype option on import or set low_memory=False.`
 
-This happens when pandas, a dependency library, is parsing a data set (such as a GWAS) that contains a mix of heterogeneous values such as strings and numbers. An example of this is a column that contains mostly numeric values, but also some missing values coded as `.` or `NA`. It could also be caused by ill-formatted  GWAS files. Please check if this is the case, and if not, let us know and we'll look into it.
+This happens when pandas, a dependency library, is parsing a data set (such as a GWAS) that contains a mix of heterogeneous values such as strings and numbers. An example of this is a column that contains mostly numeric values, but also some missing values coded as `.` or `NA`. It could also be caused by ill-formatted  GWAS files. Another typical case is when a column with the chromosomes contains numbers `{1,22}` and the letters `{X,Y}`.
+
+Please check if this is the case, and if not, let us know and we'll look into it.
 
