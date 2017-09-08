@@ -73,9 +73,13 @@ Once columns are specified, it will read the files and:
 - Exclude any SNP's not in the transcriptome
 - Flip *beta* or *Odd Ratio* value if reference allele is the converse of what's identified by the transcriptome model
 
-The output are gzipped CSV's with the fixed format read by MetaXcan. See section below.
+It will try  to use the following (in that order) if available from the command line arguments and input GWAS file:
+ 
+1) use a z-score column if available from the arguments and input file;
+2) use a p-value column and either effect, odd ratio or direction column;
+3) use effect size (or odd ratio) and standard error columns if available.
 
-At this moment, either [*beta*|*beta sign*|*Odd Ratio*], and *P-Value* columns are considered the minimum input requirement for MetaXcan to succeed. (Actually, some GWAS data have *zscore of beta*, that is sufficient too).
+The outputs are gzipped text files with the fixed format read by MetaXcan. See section below.
 
 *SNP*, *Effect Allele*, *Other/Reference Allele* are considered mandatory.
 
@@ -95,6 +99,7 @@ At this moment, either [*beta*|*beta sign*|*Odd Ratio*], and *P-Value* columns a
 | `--beta_sign_column` | Name of column holding sign of beta. | `direction` |
 | `--zscore_column` | Name of column holding *zscore* of beta. | `Z` |
 | `--pvalue_column` | Name of column holding *p-values* data. | `P` |
+| `--throw`| Output a full stack trace in case of error. | |
 
 ## M04_zscores.py
 
@@ -108,6 +113,8 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 | `--beta_folder` | Path to folder containing betas. Expects files as built by *M03_betas.py* | `temp/beta_f` |
 | `--output_file`| Path were the MetaXcan results will be output. | `results/zscores.csv` |
 | `--overwrite` | Overwrite the resulting file if it already exists. | |
+| `--throw`| Option to output a full stack trace in case of error | |
+| `--remove_ens_version`| Option to remove ensemble id's version suffix from genes. | |
 
 This script expects that the covariance file has information matching the genes and snps in the tissue transcriptome model. That is, if a tissue transcriptome model contains certain snps grouped under a gene, the covariance file should have a covariance matrix made of those same snps for that gene. Both parameters are independent, since you may have multiple covariances matching a transcriptome model, but calculated on different populations.
 
