@@ -265,6 +265,87 @@ Example:
 --throw
 ``` 
 
+## SMulTiXcan.py
+
+This script takes S-PrediXcan's results and estimates MulTiXcan association. It also needs:
+
+* LD from a refence panel
+* either of the following options:
+  - a list of "cleared snps" to be used as the intersection of snps between the models and the GWAS,
+  - the original GWAS from which S-PrediXcan was computed, and its parsing parameters, and prediction models, so that the GWAS/Model intersection can be computed
+
+
+| **Argument** | **Description** | **Example Value** <br> **[default]**|
+| --- | --- | --- |
+| --models_folder | Path to folder with prediction models. | `data/gtex_v6p` |
+| --models_name_pattern | Regular expression to detect tissue name from model file names. | `TW_(.*)_0.5.db` |
+| --gwas_folder | Name of folder containing GWAS data. All files in the folder are assumed to belong to a single study. | `data/my_gwas` |
+| --gwas_file_pattern | Pattern to recognice GWAS files in folders (in case there are extra files and you don't want them selected). | `chr.*.assoc.txt.gz` |
+| --gwas_file | Path to GWAS file; alternative to gwas_folder and gwas_pattern | `dat/my_gwas.txt.gz`| 
+| . . . | the same GWAS parsing parameters as in `MetaXcan.py` | `--zscore_column z --effect_allele_column EA --non_effect_allele_column NEA` |
+| --cleared_snps | SNPS to analyze. This is an alternative to providing the GWAS and parsing |  `data/hapmap_ceu.txt.gz` |
+| --regularization | Add a regularization term to the matrix diagonal, to correct for expression covariance matrix singularity. | `0.01` |
+| --cutoff_condition_number | Condition number of eigen values to use when truncating SVD components .| `30` |
+| --cutoff_eigen_ratio | Ratio of eigenvalues to the max eigenvalue, as threshold to use when truncating SVD components. | `0.001` |
+| --cutoff_threshold | Threshold of variance eigenvalues when truncating SVD | `4` |
+| --cutoff_trace_ratio | Ratio of eigenvalues to trace, to use when truncating SVD | `0.01` | 
+| --metaxcan_folder | Path to folder with S-PrediXcan files | `data/metaxcan_results` |
+| --metaxcan_filter | Regular expression to filter results files | `.*csv` |
+| --metaxcan_file_name_parse_pattern | Optional regular expression to get phenotype name and model name from MetaXcan result files. Assumes that a first group will be matched to phenotype name, and the second to model name. | `spredixcan_(.*)_TW_(.*)_0.5.csv` |
+| --snp_covariance | Path to LD reference/snp covariance. Same format as S-PrediXcan covariances. | `data/gtex_v6p_snp_covariance.txt.gz` |
+| --trimmed_ensemble_id | Use ensemble ids without version. Necessary if your S-PrediXcan results' gene ids lack the version. | |
+| --output | Path where output will be saved | `results/smultixcan.txt`|
+| --verbosity | Log verbosity level. 1 is everything being logged. 10 is only high level messages, above 10 will hardly log anything. So, this is more of a -log parsimony- thing. | `10` |
+| --throw | Option to throw exception on error. I.E. output a full stack trace in case of error. |  |
+
+Example: 
+
+```
+./SMulTiXcan.py \
+--models_folder data/models_v6p \
+--models_name_pattern "gtex_v6p_(.*)_signif.db" \
+--snp_covariance data/gtex_v6p_snp_covariance.txt.gz \
+--metaxcan_folder results/sp_v6p \
+--metaxcan_filter "spredixcan_gtexv6pqdir_ADIPOGen_Adiponectin__PM__(.*).csv" \
+--metaxcan_file_name_parse_pattern "spredixcan_gtexv8qdir_(.*)__PM__(.*).csv" \
+--gwas_file data/SummaryResults/Production/ADIPOGen/Adipogen.txt \
+--snp_column marker --non_effect_allele_column other_allele --effect_allele_column reference_allele --beta_column beta --pvalue_column pvalue --se_column se \
+--cutoff_condition_number 30 \
+--verbosity 7 \
+--throw \
+--output results/smt_v8qdir/smultixcan_gtexv8qdir_ADIPOGen_Adiponectin_ccn30.csv
+
+```
+
+The results look like:
+
+```
+gene    gene_name       pvalue  n       n_indep p_i_best        t_i_best        p_i_worst       t_i_worst       eigen_max       eigen_min       eigen_min_kept  z_min   z_max   z_mean  z_sd    tmi     status
+ENSG00000175793 SFN     0.0450499793962 5       5       0.0156585962572 Brain_Caudate_basal_ganglia     0.898228858542  Skin_Not_Sun_Exposed_Suprapubic 1.6646390465    0.501908734482  0.501908734482  -2.4167772492   1.04549349016   -0.502751770349 1.24761302688   5.0     0
+ENSG00000060642 PIGV    0.0590186246954 19      1       0.0295433994674 Lung    0.765611065903  Esophagus_Mucosa        14.0901681665   0.00296245803497        14.0901681665   0.298120670239  2.17615865235   1.61343826535   0.522964426062  1.0     0
+...
+```
+
+where:
+* `gene`: gene id
+* `gene_name`: gene HUGO name
+* `pvalue`: p-value of S-MulTiXcan association
+* `n`: total number of single-tissue results for calculation
+* `n_indep`: number of components kept after SVD thresholding
+* `p_i_best`: best single-tissue p-value used
+* `t_i_best`: best single-tissue model used name
+* `p_i_worst`: worst single-tissue p-value used
+* `t_i_worst`: worst single-tissue model used name
+* `eigen_max`: Maximum eigenvalue in the covariance matrix
+* `eigen_min`: Minimum eigenvalue in the covariance matrix
+* `eigen_min_kept`: Minimum eigenvalue that survived thresholding
+* `z_min`: Minimum single-tissue zscore used
+* `z_max`: Maximum single-tissue zscore used
+* `z_mean`: mean of single-tissue zscores used
+* `z_sd`: standard deviation of single-tissue zscores
+* `tmi`: Trace of the `covariance matrix * inverse` product
+* `status`: Whether an error was encoutnered when computing this gene's association
+
 # Supported File Formats
 
 ## IMPUTEv2
@@ -358,4 +439,21 @@ rs5748664 -0.20
 rs874836  -0.01
 ...
 ```
+
+## Covariance file
+
+These files are gzip-compressed text files with the following format:
+
+```
+GENE RSID1 RSID2 VALUE
+ENSG00000239789.1 rs12718973 rs12718973 0.156645782674
+ENSG00000239789.1 rs12718973 rs13232099 0.156645782674
+ENSG00000239789.1 rs13232099 rs13232099 0.156645782674
+ENSG00000183742.8 rs3094989 rs3094989 0.22
+...
+```
+
+For each gene, all entries in the upper triangular part of the covariance matrix are saved in each line. 
+
+
 
