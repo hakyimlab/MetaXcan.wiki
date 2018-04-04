@@ -11,14 +11,19 @@ The actual **MetaXcan** computation depends on several support statistics. If yo
 | **M02_variances.py** | Build SNP dosage variance. Optional, and unused by current MetaXcan pipeline |
 | **M03_betas.py** | Take GWAS summary statistics in different formats, filter them to match precomputed statistics, and output GWAS' betas in a specific format supported by MetaXcan |
 | **M04_zscores.py** | Compute MetaXcan from betas (and support statistics) |
-| **Metaxcan.py**| Convenience wrapper for **M03_betas.py** and **M04_zscores.py** |
-| **MetaMany.py**| Convenience wrapper for **M03_betas.py** and **M04_zscores.py**, that runs MetaXcan on a GWAS using different models and covariances sequentially. |
+| **Metaxcan.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py** |
+| **MetaMany.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py**, that runs MetaXcan on a GWAS using different models and covariances sequentially. |
+| **PrediXcan.py** | Minimalistic implementation of PrediXcan that takes predicted gene expression as input. |
+| **MulTiXcan.py** | Multi-Tissue PrediXcan, takes multiple gene expression files as input. |
+| **MulTiXcan.py** | Summary-stats based Multi-Tissue PrediXcan. |
 
-There are some other undocumented scripts, but their implementation is too volatile and should be considered private. Feel free to use them anyways if they turn out to be helpful.
+There are some other undocumented scripts, but their implementation is only too volatile and should be considered private. Feel free to use them anyways if they turn out to be helpful.
 
 Also, you might notice that most scripts support undocumented options. Same caveats apply.
 
 ## M00_prequisites.py
+
+**This is no longer maintained and remains only for future reference.**
 
 This tool filters dosage data according to population and snp criteria, so that posterior steps run on less data, thus faster. They can read/write to/from files in two formats:
 
@@ -31,7 +36,7 @@ Suppported arguments are:
 
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
-| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. So, this is more of a -log parsimony- thing. | `5`  |
 | `--dosage_folder` | Folder where sample data is to be read from. | `data/dosage` |
 | `--snp_list` | GZipped text file containing whitelisted SNP's rsids, one per row. Every SNP not in this file will be excluded. | `data/whitelist.gz`  |
 | `--output_folder` | Folder were filtered data will be output | `samples` |
@@ -43,13 +48,15 @@ Suppported arguments are:
 
 ## M01_covariances_correlations.py
 
+**This is no longer maintained and remains only for future reference.**
+
 This script takes dosages in *PrediXcan* (see below) or *[IMPUTE2](https://mathgen.stats.ox.ac.uk/impute/1000GP%20Phase%203%20haplotypes%206%20October%202014.html)* formats, and figures out the covariance and/or correlation matrices between snp data, grouped according to transcriptome model. Output is a gzipped text file with each line holding a pairwise covariance/correlation value between two SNP's; they are labelled by gene to group them according to the transcriptome model.
 
 Some of this script's interface should be treated as 'private' because of implementation volatility. The following table shows the public interface:
 
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
-| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. So, this is more of a -log parsimony- thing. | `5`  |
 | `--weight_db` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
 | `--input_folder` | Path to folder containing SNP dosage data | `temp/filtered` |
 | `--correlation_output` | Path were correlation matrix will be output. If not provided, will not output correlations. | `temp/cor/my_cor.txt.gz` [None] |
@@ -66,7 +73,7 @@ Just kidding. This script was deprecated. It calculates SNP variances grouped by
 
 ## M03_betas.py
 
-This script exists as an adapter to different GWAS file formats. It can handle text files (maybe compressed) with tables of SNP GWAS data. Most of the options are concerned with identifying which column holds which data.
+This script exists as an adapter to different GWAS file formats. It can handle text files (plain text or gzip compressed) with tables of SNP GWAS data. Most of the options are concerned with identifying which column holds which data.
 
 Once columns are specified, it will read the files and:
 - Exclude any non-SNP data
@@ -85,11 +92,12 @@ The outputs are gzipped text files with the fixed format read by MetaXcan. See s
 
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
-| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. So, this is more of a -log parsimony- thing. | `5`  |
 | `--model_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
 | `--output_folder` | Path were the processed files will be output. | `temp/beta_f` |
 | `--gwas_folder` | Path to the folder containing GWAS data | `data/GWAS` |
 | `--gwas_file_pattern` | Optional. Regular expression used to filter file names in the GWAS folder (for example, if log files are present). | `".*gz"` |
+| `--gwas_file` | Alternative to gwas folder and file pattern, to specify path to a single GWAS file. | `data/GWAS/mygwas.txt.gz` |
 | `--separator` | Optional. Specify which character separates column data. If any whitespace is the actual separator, don't specify it. |  `,`  <br> [Any whitespace]|
 | `--snp_column` | Name of column holding SNP data. | `SNP_ID` <br> [`SNP`] |
 | `--non_effect_allele_column` | Name of column holding "other/non effect" allele data. | `REFERENCE` <br> [`A2`] |
@@ -99,7 +107,7 @@ The outputs are gzipped text files with the fixed format read by MetaXcan. See s
 | `--beta_sign_column` | Name of column holding sign of beta. | `direction` |
 | `--zscore_column` | Name of column holding *zscore* of beta. | `Z` |
 | `--pvalue_column` | Name of column holding *p-values* data. | `P` |
-| `--throw`| Output a full stack trace in case of error. | |
+| `--throw`| Option to throw exception on error. I.E. output a full stack trace in case of error. | |
 
 ## M04_zscores.py
 
@@ -107,13 +115,13 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
-| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. | `5`  |
+| `--verbosity` | Controls logging verbosity. The lower value, the more logging you will get. In general, `5` is logging at individual SNP data level, and `10` is usually critical/status logic information. So, this is more of a -log parsimony- thing. | `5`  |
 | `--model_db_path` | Path to the sqlite file holding transcriptome model information | `data/DGN-WB_0.5.db` |
 | `--covariance` | Path to file containing the covariance matrices for the SNP dosage and transcriptome. Expects output as built from *M01_covariances_correlations.py* | `temp/cov_eur/dgn.cov.txt.gz` |
 | `--beta_folder` | Path to folder containing betas. Expects files as built by *M03_betas.py* | `temp/beta_f` |
 | `--output_file`| Path were the MetaXcan results will be output. | `results/zscores.csv` |
 | `--overwrite` | Overwrite the resulting file if it already exists. | |
-| `--throw`| Option to output a full stack trace in case of error | |
+| `--throw`| Option to throw exception on error. I.E. output a full stack trace in case of error. | |
 | `--remove_ens_version`| Option to remove ensemble id's version suffix from genes. | |
 
 This script expects that the covariance file has information matching the genes and snps in the tissue transcriptome model. That is, if a tissue transcriptome model contains certain snps grouped under a gene, the covariance file should have a covariance matrix made of those same snps for that gene. Both parameters are independent, since you may have multiple covariances matching a transcriptome model, but calculated on different populations.
@@ -123,7 +131,7 @@ This script expects that the covariance file has information matching the genes 
 This script is a convenience wrapper around *M03_betas.py* and *M04_zscores.py*. It takes GWAS input data and outputs MetaXcan's association results. It has the same user interface as those scripts.
 
 
-## MetaMany
+## MetaMany.py
 
 This is another wrapper around **M03_betas.py** and **M04_zscores.py**. It will serially perform multiple MetaXcan runs on a GWAS study using multiple tissues in a single command. 
 
@@ -155,7 +163,7 @@ the tissue database where the ".db" extension is replaced by ".csv".
 
 ### MetaMany Important Note
 
-This script is based on MetaXcan.py, with chances necessary for running the analysis over multiple 
+This script is based on MetaXcan.py, to run the analysis over multiple 
 tissues in serial fashion. In order for this script to work, there is a major assumption about the 
 file arrangement of the tissue databases and covariates:
 
@@ -188,15 +196,43 @@ $ MetaMany.py  \
     GTEx-2016-02-29/TW_Brain_*.DB
 ```
 
+## PrediXcan.py
+
+| **Argument** | **Description** | **Example Value** <br> **[default]**|
+| --- | --- | --- |
+| --hdf5_expression_file | Path to HDF5 File with predicted gene expressions. Format explained below | `expression/blood.hdf5` |
+| --expression_file | Path to text file (or gzip-compressed) with predicted gene expressions. Alternative to HDF5 file. Format explained below | `expression/blood.txt.gz` |
+| --input_phenos_file | Path to text file (or gzip-compressed) where one column will be used as phenotype. Format explained below. | `phenotype/my_trait.txt.gz` |
+| --covariates | Specify which covariates in the file should be used | `PC PC2 Platform EatsPizzaOrNot` | 
+| --covariates_file | Path to text file (or gzip-compressed) with covariate data. If provided, will force OLS regression. Format explained below. |
+| --input_phenos_column | Specify name of column from input file to be used as phenotype |
+| --output | Specify where where output will be saved | |
+| --verbosity | Log verbosity level. 1 is everything being logged. 10 is only high level messages, above 10 will hardly log anything. So, this is more of a -log parsimony- thing. | `10` |
+| --throw | Option to throw exception on error. I.E. output a full stack trace in case of error. |  |
+| --mode | Type of regression. Can be: `linear` or `logistic` | `linear` |
+
+A sample command is:
+
+```bash
+./PrediXcan.py \
+--hdf5_expression_file data/ukbiobank/gene_expression/pred_TW_Adipose_Subcutaneous_0.5_hrc_hapmap.h5 \
+--input_phenos_file data/multi_tissue/phenos.txt.gz \
+--input_phenos_column height \
+--output results/predixcan_height.txt \
+--mode linear \
+--verbosity 7 \
+--throw
+```
+
 # Supported File Formats
 
 ## IMPUTEv2
 
 [IMPUTE2](https://mathgen.stats.ox.ac.uk/impute/1000GP%20Phase%203%20haplotypes%206%20October%202014.html) is supported at scripts that require allele dosage input data, such as *M00_prerequisites.py* and *M01_covariances_correlations.py*. This format specifies two files per chromosome: one for the marker information (such as its type) and another for the population dosage
 
-## PrediXcan format
+## PrediXcan dosage format
 
-This is a format for a describing a population's allele dosages. It holds information in gzipped-compressed text files without a header, and each line holds the following information:
+This is a format for a describing a population's allele dosages. Used at **M00_prerequisites.py**.  It holds information in gzipped-compressed text files without a header, and each line holds the following information:
 
 ```bash
 #chr number snp_id   #position #ref_allele #eff_allele #allele average #individual dosage data
@@ -209,7 +245,64 @@ ID  POP GROUP SEX
 123 GBR EUR   male
 ...
 ```
+## Individual-Level HDF5 Gene Expression File
 
+Used for **PrediXcan.py** and **MulTiXcan.py**.
+
+The file is an HDF5 file with three data sets:
+
+* `pred_expr`: a list where each entry is a list of predicted expression values for all individuals
+* `genes` : a list with the gene names, in the same order as appear in `pred_expr`
+* `samples`: a list with the individuals ids', n the same order as all entries of `pred_expr`
+
+i.e in IPython they would look like:
+
+```IPython
+In [17]: k["genes"][0:4]
+Out[17]: 
+array(['ENSG00000000457.9', 'ENSG00000000971.11', 'ENSG00000001036.9',
+       'ENSG00000001167.10'], dtype='|S30')
+
+In [18]: k["pred_expr"][0]
+Out[18]: 
+array([-0.01055908, -0.01055908, -0.19805908, ..., -0.13175908,
+       -0.39325908, -0.01055908], dtype=float32)
+
+In [19]: k["samples"][0:4]
+Out[19]: array(['2476612', '5595764', '5172041', '3487211'], dtype='|S25')
+
+```
+
+## Individual-Level Gene Expression Text File
+
+Used for **PrediXcan.py** and **MulTiXcan.py**.
+
+This is a tab-separated text file (optionally gzip-compressed) where each column stands for predicted gene expression of a given gene, and each row is an individual. The files look like:
+
+```
+ENSG00000000457.9 ENSG00000000460.12 ENSG00000001036.9 ENSG00000001084.6 ...
+0.111434276       -0.369352366       0.11707494573     0.0013880712      ...
+-0.437815712      -0.1411258693      -0.036093907      -0.193494845      ...
+...
+```
+
+There are tools in the official [PrediXcan](https://github.com/hakyimlab/PrediXcan) repository for generating these files.
+
+## Individual level covariates and phenotype files
+
+Used for **PrediXcan.py** and **MulTiXcan.py**. Both covariates and  phenotypes files have the same format, and you can actually pass the same file with both types of variables.
+
+These are text files where each column stands for a feature such as a trait, principal component, etc; and each row is an individual. `-999` and `NA` are supported as encoding missing values.
+
+```
+a                   b               c
+NA                  0.318533581926  1
+-0.9077357424220001 -2.90862133768  1
+0.219812718984      0.237473143796  -999
+-0.292915728007     -0.231308887004 -999
+-0.306529717231     0.435623400034  0
+...
+```
 ## MetaXcan's input files
 
 *M04_zscores.csv* takes gzipped-compressed flat column table files as input. At its most basic level, it needs two columns:
