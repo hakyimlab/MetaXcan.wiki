@@ -198,6 +198,8 @@ $ MetaMany.py  \
 
 ## PrediXcan.py
 
+This script computes a gene-level association from predicted gene expression to a human trait. It supports adjusting for covariates.
+
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
 | --hdf5_expression_file | Path to HDF5 File with predicted gene expressions. Format explained below | `expression/blood.hdf5` |
@@ -223,6 +225,45 @@ A sample command is:
 --verbosity 7 \
 --throw
 ```
+
+## MulTiXcan.py
+
+This script computes a gene-level association from predicted gene expression to a human trait, using multiple studies for each gene jointly. It supports adjusting for covariates.
+
+| **Argument** | **Description** | **Example Value** <br> **[default]**|
+| --- | --- | --- |
+| --hdf5_expression_folder | Folder with predicted gene expressions (files in HDF5 format). Format of the files explained below. | `data/ukb_expression` |
+| --expression_folder | Folder with predicted gene expressions (plain text file format). Format of the files explained below. | `data/tgf_expression` | 
+| --memory_efficient | If using plain text expression files, be memory efficient about it. Will be slower. Will read the expression text file in batches, so that several passes at the file will be performed. | |
+| --expression_pattern | Patterns to select expression files in the folder. Format of the files explained below. | `pred_TW_Brain_(.*)_0.5_hrc_hapmap.h5` | 
+| --input_phenos_file | Path to text file (or gzip-compressed) where one column will be used as phenotype. Format explained below. | `phenotype/my_trait.txt.gz` |
+| --covariates | Specify which covariates in the file should be used | `PC PC2 Platform EatsPizzaOrNot` | 
+| --covariates_file | Path to text file (or gzip-compressed) with covariate data. If provided, will force OLS regression. Format explained below. |
+| --input_phenos_column | Specify name of column from input file to be used as phenotype | |
+| --output | Specify where where output will be saved | |
+| --verbosity | Log verbosity level. 1 is everything being logged. 10 is only high level messages, above 10 will hardly log anything. So, this is more of a -log parsimony- thing. | `10` |
+| --throw | Option to throw exception on error. I.E. output a full stack trace in case of error. |  |
+| --mode | Type of regression. Can be: `linear` or `logistic` | `linear` |
+| --pc_condition_number | Principal components condition number | `30` |
+| --pc_eigen_ratio | Principal components filter, cutoff at proportion to max eigenvalue (alternative to condition number) | |
+
+
+Example:
+
+```
+./MulTiXcan.py \
+--hdf5_expression_folder data/gene_expression/ \
+--expression_pattern "pred_TW_(.*)_0.5_hrc_hapmap.h5" \
+--input_phenos_file data/variables.txt.gz \
+--covariates_file data/variables.txt.gz \
+--covariates S1 S2 \
+--input_phenos_column height \
+--output results/mt_predixcan_c_covariates_cn_c.txt \
+--mode linear \
+--verbosity 6 \
+--pc_condition_number 30 \
+--throw
+``` 
 
 # Supported File Formats
 
