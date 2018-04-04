@@ -1,3 +1,7 @@
+# Deprecation warning
+
+This UI is no longer maintained and possibly broken.
+
 # Introduction
 
 MetaXcan provides a desktop GUI for convenience and ease of use. This is an example of how to get it set up and running, and is a parallel of the [Command Line Tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Command-Line-Tutorial). In this example you might need to run a simple script or two from the command line.
