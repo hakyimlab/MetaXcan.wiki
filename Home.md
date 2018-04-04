@@ -3,6 +3,15 @@
 Here you will find several articles that might help you getting up and running, or troubleshoot common issues.
 
 # Release Notes
+
+## [0.6.0](https://github.com/hakyimlab/MetaXcan/tree/v0.6.0)
+
+This version includes the first release of MulTiXcan and S-MulTiXcan methods. It adds a minimalistic implem entation of PrediXcan that supports naive adjusting for covariates.
+
+* Added `--gwas_file` option to input a single GWAS file.
+* Addressed a plethora of edge cases in malformed input GWAS files.
+* MetaXcanUI.py is no longer supported, and left for reference purposes.
+
 ## [0.5.0](https://github.com/hakyimlab/MetaXcan/tree/v0.5.0)
 
 This version is a major overhaul of the main MetaXcan analysis tools.
