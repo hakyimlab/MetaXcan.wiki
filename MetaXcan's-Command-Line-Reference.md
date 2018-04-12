@@ -287,7 +287,7 @@ This script takes S-PrediXcan's results and estimates MulTiXcan association. It 
 | --regularization | Add a regularization term to the matrix diagonal, to correct for expression covariance matrix singularity. | `0.01` |
 | --cutoff_condition_number | Condition number of eigen values to use when truncating SVD components .| `30` |
 | --cutoff_eigen_ratio | Ratio of eigenvalues to the max eigenvalue, as threshold to use when truncating SVD components. | `0.001` |
-| --cutoff_threshold | Threshold of variance eigenvalues when truncating SVD | `4` |
+| --cutoff_threshold | Threshold of variance eigenvalues when truncating SVD | `0.4` |
 | --cutoff_trace_ratio | Ratio of eigenvalues to trace, to use when truncating SVD | `0.01` | 
 | --metaxcan_folder | Path to folder with S-PrediXcan files | `data/metaxcan_results` |
 | --metaxcan_filter | Regular expression to filter results files | `.*csv` |
