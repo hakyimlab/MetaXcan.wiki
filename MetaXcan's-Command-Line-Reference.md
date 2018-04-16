@@ -278,6 +278,7 @@ This script takes S-PrediXcan's results and estimates MulTiXcan association. It 
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
 | --models_folder | Path to folder with prediction models. | `data/gtex_v6p` |
+--models_name_filter | List of regular expressions to filter input models | `".*Lung.*db" ".*Whole_Blood.*db"` |
 | --models_name_pattern | Regular expression to detect tissue name from model file names. | `TW_(.*)_0.5.db` |
 | --gwas_folder | Name of folder containing GWAS data. All files in the folder are assumed to belong to a single study. | `data/my_gwas` |
 | --gwas_file_pattern | Pattern to recognice GWAS files in folders (in case there are extra files and you don't want them selected). | `chr.*.assoc.txt.gz` |
