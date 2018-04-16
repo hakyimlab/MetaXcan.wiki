@@ -4,6 +4,10 @@ Here you will find several articles that might help you getting up and running, 
 
 # Release Notes
 
+## [0.6.1](https://github.com/hakyimlab/MetaXcan/tree/v0.6.1)
+
+Bug fixing. Added new command lien argument to filter which models to use when running SMultiXcan.sh
+
 ## [0.6.0](https://github.com/hakyimlab/MetaXcan/tree/v0.6.0)
 
 This version includes the first release of MulTiXcan and S-MulTiXcan methods. It adds a minimalistic implem entation of PrediXcan that supports naive adjusting for covariates.
