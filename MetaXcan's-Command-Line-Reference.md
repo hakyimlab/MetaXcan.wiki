@@ -308,7 +308,7 @@ Example:
 --snp_covariance data/gtex_v6p_snp_covariance.txt.gz \
 --metaxcan_folder results/sp_v6p \
 --metaxcan_filter "spredixcan_gtexv6pqdir_ADIPOGen_Adiponectin__PM__(.*).csv" \
---metaxcan_file_name_parse_pattern "spredixcan_gtexv8qdir_(.*)__PM__(.*).csv" \
+--metaxcan_file_name_parse_pattern "spredixcan_gtexv6pqdir_(.*)__PM__(.*).csv" \
 --gwas_file data/SummaryResults/Production/ADIPOGen/Adipogen.txt \
 --snp_column marker --non_effect_allele_column other_allele --effect_allele_column reference_allele --beta_column beta --pvalue_column pvalue --se_column se \
 --cutoff_condition_number 30 \
