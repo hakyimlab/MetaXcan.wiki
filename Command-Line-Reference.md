@@ -246,6 +246,7 @@ This script computes a gene-level association from predicted gene expression to 
 | --mode | Type of regression. Can be: `linear` or `logistic` | `linear` |
 | --pc_condition_number | Principal components condition number | `30` |
 | --pc_eigen_ratio | Principal components filter, cutoff at proportion to max eigenvalue (alternative to condition number) | |
+| --coefficient_output | Path to file where the tissues' coefficients for each gene will be stored (optional) | |
 
 
 Example:
