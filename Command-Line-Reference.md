@@ -15,7 +15,7 @@ The actual **MetaXcan** computation depends on several support statistics. If yo
 | **MetaMany.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py**, that runs MetaXcan on a GWAS using different models and covariances sequentially. |
 | **PrediXcan.py** | Minimalistic implementation of PrediXcan that takes predicted gene expression as input. |
 | **MulTiXcan.py** | Multi-Tissue PrediXcan, takes multiple gene expression files as input. |
-| **MulTiXcan.py** | Summary-stats based Multi-Tissue PrediXcan. |
+| **S-MulTiXcan.py** | Summary-stats based Multi-Tissue PrediXcan. |
 
 There are some other undocumented scripts, but their implementation is only too volatile and should be considered private. Feel free to use them anyways if they turn out to be helpful.
 
@@ -246,7 +246,8 @@ This script computes a gene-level association from predicted gene expression to 
 | --mode | Type of regression. Can be: `linear` or `logistic` | `linear` |
 | --pc_condition_number | Principal components condition number | `30` |
 | --pc_eigen_ratio | Principal components filter, cutoff at proportion to max eigenvalue (alternative to condition number) | |
-| --coefficient_output | Path to file where the tissues' coefficients for each gene will be stored (optional) | |
+| --coefficient_output | Path to file where the tissues' coefficients (for each gene's regression) will be stored (optional) | |
+| --loadings_output | Path to file where the the loadings (for each gene's regression) will be stored (optional) | |
 
 
 Example:
