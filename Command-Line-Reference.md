@@ -14,8 +14,8 @@ The actual **MetaXcan** computation depends on several support statistics. If yo
 | **Metaxcan.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py** |
 | **MetaMany.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py**, that runs MetaXcan on a GWAS using different models and covariances sequentially. |
 | **PrediXcan.py** | Minimalistic implementation of PrediXcan that takes predicted gene expression as input. |
-| **MulTiXcan.py** | Multi-Tissue PrediXcan, takes multiple gene expression files as input. |
-| **S-MulTiXcan.py** | Summary-stats based Multi-Tissue PrediXcan. |
+| **MultiXcan.py** | Multi-Tissue PrediXcan, takes multiple gene expression files as input. |
+| **S-MultiXcan.py** | Summary-stats based Multi-Tissue PrediXcan. |
 
 There are some other undocumented scripts, but their implementation is only too volatile and should be considered private. Feel free to use them anyways if they turn out to be helpful.
 
