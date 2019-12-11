@@ -1,7 +1,7 @@
 # Best practices when integrating GWAS and prediction models
 
 In the following article, we'll provide an overview of harmonization and imputation of GWAS variants 
-to a reference eQTL set (such as GTEx).
+to a reference QTL set (such as GTEx; we'll use QTL and GTEx interchangeably, although the concepts apply to any transcriptome study).
 
 There is a vast and heterogeneous landscape of GWAS (Genome-Wide Association Studies) publicly available.
 These studies were conducted on different genotyping platforms, using different imputation schemes,
@@ -17,11 +17,13 @@ of Transcriptome-Wide Analysis.
 
 In other words, the sets of variants available to a particular GWAS
 might be poorly matched to the set of variants in transcriptome prediction models,
-so that the prediction has decreased performance. 
+so that the predictions have decreased performance. 
 This GWAS-model variant intersection must be considered in any application.
 
 We have released an exciting new family of models that incorporate biological information, which we term **MASHR-M**.
 They are available [here](https://zenodo.org/record/3518299#.XemGPNF7m90) (in the link:`mashr_eqtl.tar` and `mashr_sqtl.tar` are single-tissue prediction models and LD compilation, with `gtex_v8_expression_mashr_snp_smultixcan_covariance.txt.gz` and `gtex_v8_splicing_mashr_snp_smultixcan_covariance.txt.gz` the S-MultiXcan LD compilations).
+These models use effect sizes computed with [MASHR](https://github.com/stephenslab/mashr),
+on fine-mapped variables from [DAPG-G](https://github.com/xqwen/dap).
 
 These models use fine-mapped variants to improve prediction quality.
 The models are parsimonious and perform better than current alternatives.
