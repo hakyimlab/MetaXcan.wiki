@@ -23,7 +23,7 @@ This GWAS-model variant intersection must be considered in any application.
 We have released an exciting new family of models that incorporate biological information, which we term **MASHR-M**.
 They are available [here](https://zenodo.org/record/3518299#.XemGPNF7m90) (in the link:`mashr_eqtl.tar` and `mashr_sqtl.tar` are single-tissue prediction models and LD compilation, with `gtex_v8_expression_mashr_snp_smultixcan_covariance.txt.gz` and `gtex_v8_splicing_mashr_snp_smultixcan_covariance.txt.gz` the S-MultiXcan LD compilations).
 These models use effect sizes computed with [MASHR](https://github.com/stephenslab/mashr),
-on fine-mapped variables from [DAPG-G](https://github.com/xqwen/dap).
+on fine-mapped variables from [DAP-G](https://github.com/xqwen/dap).
 
 These models use fine-mapped variants to improve prediction quality.
 The models are parsimonious and perform better than current alternatives.
