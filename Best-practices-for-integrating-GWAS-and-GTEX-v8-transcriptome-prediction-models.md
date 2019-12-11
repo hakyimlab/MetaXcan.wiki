@@ -139,6 +139,7 @@ in cases such as this, just the harmonization suffices.
 For users that favor simplicty, the alternative quick harmonization scheme
 is easy to use and quick to implement using MetaXcan tools.
 
+A tutorial on a particular GWAS trait is shown [here](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS).
 
 
     
