@@ -4,6 +4,10 @@ Here you will find several articles that might help you getting up and running, 
 
 # Release Notes
 
+## 0.6.2 - [0.6.11](https://github.com/hakyimlab/MetaXcan/tree/v0.6.11)
+
+Bug fixing.
+
 ## [0.6.1](https://github.com/hakyimlab/MetaXcan/tree/v0.6.1)
 
 Bug fixing. Added new command lien argument to filter which models to use when running SMultiXcan.sh
