@@ -2,7 +2,19 @@
 
 Here you will find several articles that might help you getting up and running, or troubleshoot common issues.
 
-# Release Notes
+# GTEx v8 models
+
+We have released two different families of prediction models on GTEx v8:
+* Elastic Net: Available [here](https://zenodo.org/record/3519321#.XfEKwtF7m90)
+* MASHR-based: available [here](https://zenodo.org/record/3518299#.Xe_9ydF7m90)
+both including sQTL and eQTL models, and S-MultiXcan results.
+
+The *Elastic Net* models can be used just like previous GTEx v6 and v7 from [PredictDB](http://predictdb.org/).
+The MASHR-based models are biologically informed and perform better, but demand some GWAS preprocessing.
+See [here](https://github.com/hakyimlab/MetaXcan/wiki/Best-practices-for-integrating-GWAS-and-GTEX-v8-transcriptome-prediction-models) for a conceptual overview of best practices,
+and [here](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS) for a tutotial.
+
+# Software Release Notes
 
 ## 0.6.2 - [0.6.11](https://github.com/hakyimlab/MetaXcan/tree/v0.6.11)
 
