@@ -217,8 +217,16 @@ python3 $GWAS_TOOLS/gwas_summary_imputation_postprocess.py \
 -parsimony 7 \
 -output $OUTPUT/processed_summary_imputation/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz
 ```
- 
  This will give a ready-to use GWAS file. 
+
+## A note on palindromic/ambiguous variants
+
+On some genotyping technologies, palindromic variants (e.g. A/T) are ambiguously defined.
+To correct this, the default configuration of our imputation+postprocessing scheme will produce the following behinfd the scenes:
+1) Exclude ambiguous variants from input
+2) Impute summary statistics for ambiguous variants alongside missing variants
+3) For ambiguous variants, report `abs(observed summary statistic) * sign(imputed) summary statistic`
+This way, any potential ambiguity in the GWAS will  at leastconsistent with the GTEx observations.
  
  ## S-PrediXcan
 
