@@ -40,9 +40,9 @@ The general process we employ consist of two steps:
     * Mapping genomic coordinates between different human genome release assemblies.
     * curating variants for matching allele definition
 2) Imputation of summary statistics
-    * Using a reference panel to impute missing associations from present ones using BLUP
+    * Using a reference panel to impute missing associations from present ones using BLUP (Best Linear Unbiased predictors) 
     * Performed on harmonized GWAS
-(Best Linear Unbiased predictors) 
+
  
 Even if stating the problem is straightforward, 
 the technical details such as formatting inconsistencies on many GWAS datasets
@@ -84,6 +84,8 @@ of full harmonization and imputation.
     * Less computationally extensive than individual-level imputation.
     * optimized for large-scale, many-traits phenome-wide analysis.
     * can run in an ordinary UNIX pc and HPC server both (the latter is recommended)
+
+A note on "ambiguous variants": (e.g. A/T vs T/A) the imputation scheme will impute summary statistics for palindromic variants, and then report `sign(imputed summary statistic) * abs(observed summary statistic)`. This way, any potential ambiguity in the GWAS will  at leastconsistent with the GTEx observations.
 
 # Integration with MASHR-M models
 
