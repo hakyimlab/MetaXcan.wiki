@@ -23,7 +23,7 @@ If you have not done this previously, you can download example data by executing
 
 ```bash
 $ cd MetaXcan/working/software     # or wathever you downloaded MetaXcan Software
-$ curl -O https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample_data/sample_data.tar.gz #or wget
+$ curl -O https://uchicago.box.com/s/us7qhue3juubq66tktpogeansahxszg9 #or wget
 $ tar -xzvpf sample_data.tar.gz
 ```
 This will download a sample GWAS study and a set of genetic reference data for MetaXcan to run. In this case, a transcriptome model built from Depressive Genes and Network whole blood samples, and SNP covariance matrices built from Thousand Genomes samples.
