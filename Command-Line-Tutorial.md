@@ -19,13 +19,10 @@ This page shows a sample usage and setup.
 
 #Get Sample data
  
-If you have not done this previously, you can download example data by executing the following:
+If you have not done this previously, you can download example 
+[data](https://uchicago.box.com/s/us7qhue3juubq66tktpogeansahxszg9) from here:
+`https://uchicago.box.com/s/us7qhue3juubq66tktpogeansahxszg9`
 
-```bash
-$ cd MetaXcan/working/software     # or wathever you downloaded MetaXcan Software
-$ curl -O https://uchicago.box.com/s/us7qhue3juubq66tktpogeansahxszg9 #or wget
-$ tar -xzvpf sample_data.tar.gz
-```
 This will download a sample GWAS study and a set of genetic reference data for MetaXcan to run. In this case, a transcriptome model built from Depressive Genes and Network whole blood samples, and SNP covariance matrices built from Thousand Genomes samples.
 
 Naturally, you don't need to download these files every time you run MetaXcan.
