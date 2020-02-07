@@ -29,7 +29,7 @@ You can find a conceptual overview of best practices [here](https://github.com/h
 * A UNIX pc, workstation, or computation server
 * [GWAS tools](https://github.com/hakyimlab/summary-gwas-imputation/tree/master/src) and its prerequisites
 * [MetaXcan](https://github.com/hakyimlab/MetaXcan) and its prerequisites
-* Sample data set [here](https://zenodo.org/record/3569954#.XfD6xdF7m91). For ease of use, this dataset includes files already published [here](https://zenodo.org/record/3518299#.Xe_9ydF7m90)
+* [Sample data set](https://zenodo.org/record/3657902#.Xj2SweF7m90). For ease of use, this dataset includes files already published [here](https://zenodo.org/record/3518299#.Xe_9ydF7m90).
 
 *MetaXcan* and *GWAS Tools* use different versions of python.
 We suggest using an environment management solution like [pyenv](https://github.com/pyenv/pyenv) or [conda](https://docs.conda.io/en/latest/).
