@@ -72,7 +72,7 @@ of full harmonization and imputation.
 
 1) b) "Quick" Harmonization
     * Implemented in [MetaXcan](https://github.com/hakyimlab/MetaXcan)'s `software/M03_betas.py`
-    * Uses mapping tables (available [here](https://zenodo.org/record/3569954#.XfD6xdF7m91)) that define conversion
+    * Uses mapping tables (available [here](https://zenodo.org/record/3657902#.Xj2Zh-F7m90)) that define conversion
  between variants on different human genome assemblies, precomputed from ucsc' snp database
     * Integrated into MetaXcan tools
     * Less flexible. Maps less variants
