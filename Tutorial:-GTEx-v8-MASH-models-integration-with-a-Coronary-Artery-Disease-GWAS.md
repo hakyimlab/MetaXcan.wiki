@@ -345,5 +345,14 @@ python $GWAS_TOOLS/gwas_summary_imputation_postprocess.py \
 -folder $OUTPUT/summary_imputation_1000G \
 -pattern "CARDIoGRAM_C4D_CAD_ADDITIVE.*" \
 -parsimony 7 \
--output $OUTPUT/processed_summary_imputation_1000G_2/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz
+-output $OUTPUT/processed_summary_imputation_1000G/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz
+
+python $METAXCAN/MetaXcan.py \
+--gwas_file  $OUTPUT/processed_summary_imputation_1000G/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
+--snp_column panel_variant_id --effect_allele_column effect_allele --non_effect_allele_column non_effect_allele --zscore_column zscore \
+--model_db_path $DATA/models/eqtl/mashr/mashr_Whole_Blood.db \
+--covariance $DATA/models/eqtl/mashr/mashr_Whole_Blood.txt.gz \
+--keep_non_rsid --additional_output --model_db_snp_key varID \
+--throw \
+--output_file $OUTPUT/spredixcan/eqtl/CARDIoGRAM_C4D_CAD_ADDITIVE__PM__Whole_Blood.csv
 ```
