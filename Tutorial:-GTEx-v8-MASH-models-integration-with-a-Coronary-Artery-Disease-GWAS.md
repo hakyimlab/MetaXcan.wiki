@@ -277,3 +277,73 @@ from Nikpay et al (Nat Gen 2016) [article](https://www.ncbi.nlm.nih.gov/pubmed/2
 
 In the past, *MetaXcan* and *GWAS Tools* used different versions of python.
 Now both use on python>3.5 and this tutorial was updated op reflect the fact.
+
+## Compilation of ccommand-line instructions
+
+On a linux environment, this tutorial was run with the following:
+
+```
+#Download the code
+git clone git@github.com:hakyimlab/summary-gwas-imputation.git
+git clone git@github.com:hakyimlab/MetaXcan.git
+
+# At the HPC cluster available to me, I load conda this way module load gcc/6.2.0 miniconda2/4.4.10
+conda create -n myenv python=3.6
+source activate myenv
+conda install scipy numpy pandas -y
+conda install -c conda-forge pyarrow -y
+conda install -c bioconda pyliftover -y
+
+wget  https://zenodo.org/record/3657902/files/sample_data.tar?download=1
+tar -xvpf sample_data.tar\?download\=1
+rm sample_data.tar\?download\=1
+DATA=data
+GWAS_TOOLS=summary-gwas-imputation/src
+METAXCAN=MetaXcan/software
+OUTPUT=results
+
+# harmonize input gWAS to our reference
+python $GWAS_TOOLS/gwas_parsing.py \
+-gwas_file $DATA/gwas/cad.add.160614.website.txt.gz \
+-liftover $DATA/liftover/hg19ToHg38.over.chain.gz \
+-snp_reference_metadata $DATA/reference_panel_1000G/variant_metadata.txt.gz METADATA \
+-output_column_map markername variant_id \
+-output_column_map noneffect_allele non_effect_allele \
+-output_column_map effect_allele effect_allele \
+-output_column_map beta effect_size \
+-output_column_map p_dgc pvalue \
+-output_column_map chr chromosome \
+--chromosome_format \
+-output_column_map bp_hg19 position \
+-output_column_map effect_allele_freq frequency \
+--insert_value sample_size 184305 --insert_value n_cases 60801 \
+-output_order variant_id panel_variant_id chromosome position effect_allele non_effect_allele frequency pvalue zscore effect_size standard_error sample_size n_cases \
+-output $OUTPUT/harmonized_gwas/CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz
+
+# The following imputes a portion of the imput GWAS.
+# The imputation is meant to be split over many executions to improve paralellism
+# so you would have to iterate `-chromosome` between [1,22] and `-sub_batch` between [0,_sub_batches],
+# ideally in an HPVC environment
+python $GWAS_TOOLS/gwas_summary_imputation.py \
+-by_region_file $DATA/eur_ld.bed.gz \
+-gwas_file $OUTPUT/harmonized_gwas/CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
+-parquet_genotype $DATA/reference_panel_1000G/chr1.variants.parquet \
+-parquet_genotype_metadata $DATA/reference_panel_1000G/variant_metadata.parquet \
+-window 100000 \
+-parsimony 7 \
+-chromosome 1 \
+-regularization 0.1 \
+-frequency_filter 0.01 \
+-sub_batches 10 \
+-sub_batch 0 \
+--standardise_dosages \
+-output $OUTPUT/summary_imputation_1000G/CARDIoGRAM_C4D_CAD_ADDITIVE_chr1_sb0_reg0.1_ff0.01_by_region.txt.gz
+
+# Finally, postprocess the harmonized input GWAs and all of the imputation batches' results
+python $GWAS_TOOLS/gwas_summary_imputation_postprocess.py \
+-gwas_file $OUTPUT/harmonized_gwas/CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
+-folder $OUTPUT/summary_imputation_1000G \
+-pattern "CARDIoGRAM_C4D_CAD_ADDITIVE.*" \
+-parsimony 7 \
+-output $OUTPUT/processed_summary_imputation_1000G_2/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz
+```
