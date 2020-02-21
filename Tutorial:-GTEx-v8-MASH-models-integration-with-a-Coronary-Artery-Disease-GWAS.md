@@ -31,9 +31,9 @@ You can find a conceptual overview of best practices [here](https://github.com/h
 * [MetaXcan](https://github.com/hakyimlab/MetaXcan) and its prerequisites
 * [Sample data set](https://zenodo.org/record/3657902#.Xj2Zh-F7m90). For ease of use, this dataset includes files already published [here](https://zenodo.org/record/3518299#.Xe_9ydF7m90).
 
-*MetaXcan* and *GWAS Tools* use different versions of python.
+
 We suggest using an environment management solution like [pyenv](https://github.com/pyenv/pyenv) or [conda](https://docs.conda.io/en/latest/).
-In the following, `python` stands for python 2.7 and `python3` for python >3.5.
+In the following, `python` for python >3.5, in an environment with all required packages.
 
 For an overview of *GWAS tools*, see  [here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization-And-Imputation)
 
@@ -82,7 +82,7 @@ This is the basic bash command for harmonizing.
 #!/bin/bash
 # Here you could write HPC directives if running on a compute cluster
 
-python3 $GWAS_TOOLS/gwas_parsing.py \
+python $GWAS_TOOLS/gwas_parsing.py \
 -gwas_file $DATA/gwas/cad.add.160614.website.txt.gz \
 -liftover $DATA/liftover/hg19ToHg38.over.chain.gz \
 -snp_reference_metadata $DATA/reference_panel_1000G/variant_metadata.txt.gz METADATA \
@@ -130,7 +130,6 @@ INFO - Finished converting GWAS in 771.5422394247726 seconds
 ### Quick Harmonization
 
 A simpler harmonization scheme, alternative to the previous one, is using MetaXcan's built-in harmonization.
-Notice that unlike the previous harmonization, in this case we use a python 2.7 environment
 
 ```
 #!/bin/bash
@@ -181,7 +180,7 @@ we can parallelize in an HPC environment.
 See the following example:
 
 ```
-python3 $GWAS_TOOLS/gwas_summary_imputation.py \
+python $GWAS_TOOLS/gwas_summary_imputation.py \
 -by_region_file $DATA/eur_ld.bed.gz \
 -gwas_file $OUTPUT/harmonized_gwas/CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
 -parquet_genotype $DATA/reference_panel_1000G/chr1.variants.parquet \
@@ -210,7 +209,7 @@ The following arguments state the splitting of computation:
  for good measure.
  
  ```
-python3 $GWAS_TOOLS/gwas_summary_imputation_postprocess.py \
+python $GWAS_TOOLS/gwas_summary_imputation_postprocess.py \
 -gwas_file $OUTPUT/harmonized_gwas/CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz\
 -folder $OUTPUT/summary_imputation \
 -pattern CARDIoGRAM_C4D_CAD_ADDITIVE.* \
@@ -273,3 +272,8 @@ then ran S-PrediXcan and S-MultiXcan.
 
 CARDIoGRAM CAD GWAS downloaded from [here](http://www.cardiogramplusc4d.org/data-downloads/),
 from Nikpay et al (Nat Gen 2016) [article](https://www.ncbi.nlm.nih.gov/pubmed/26343387).
+
+# Closing notes
+
+In the past, *MetaXcan* and *GWAS Tools* used different versions of python.
+Now both use on python>3.5 and this tutorial was updated op reflect the fact.
