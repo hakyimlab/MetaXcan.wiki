@@ -85,7 +85,7 @@ This is the basic bash command for harmonizing.
 python3 $GWAS_TOOLS/gwas_parsing.py \
 -gwas_file $DATA/gwas/cad.add.160614.website.txt.gz \
 -liftover $DATA/liftover/hg19ToHg38.over.chain.gz \
--snp_reference_metadata $DATA/data/reference_panel_1000G/variant_metadata.txt.gz METADATA \
+-snp_reference_metadata $DATA/reference_panel_1000G/variant_metadata.txt.gz METADATA \
 -output_column_map markername variant_id \
 -output_column_map noneffect_allele non_effect_allele \
 -output_column_map effect_allele effect_allele \
