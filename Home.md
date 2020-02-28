@@ -21,6 +21,9 @@ MultiXcan leverages multiple tissues simultaneously, exploiting cross-tissue QTL
 
 These are called the "PrediXcan" family of tools.
 
+These are components of the **MetaXcan Framework**, which uses molecular mechanism associations to complex traits, prioritized by complementary colocalization measures and analyses, to prioritize candidate genes, introns, or other mechanisms such as brain morphology. 
+Currently we use [ENLOC](https://github.com/xqwen/integrative) as colocalization measure.
+
 # GTEx v8 models
 
 We have released two different families of prediction models on GTEx v8:
