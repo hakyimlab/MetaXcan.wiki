@@ -2,24 +2,32 @@
 
 This repository contains several scripts for running MetaXcan's computations, and bulding support data. Most scripts are meant to be run from the command line, and expect command line arguments to control them.
 
-The actual **MetaXcan** computation depends on several support statistics. If you are using precomputed statistics from Im's lab (such as the ones from the [tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Command-Line-Tutorial)), you will only need to use **MetaXcan.py** or the underlying implementations **M03_betas.py** and **M04_zscores.csv**. If you have access to individual's dosage data in the supported formats, you can build support statistics more appropriate for your application.
+The actual **MetaXcan** computation depends on several support statistics. If you are using precomputed statistics from Im's lab (such as the ones from the [tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Command-Line-Tutorial)), you will only need to use **SPrediXcan.py** or the underlying implementations **M03_betas.py** and **M04_zscores.csv**. If you have access to individual's dosage data in the supported formats, you can build support statistics more appropriate for your application.
 
 | **script** | **functionality** |
 | --- | --- |
-| **M00_prerequisites.py** | Filter down individual dosage data, and convert to supported 'PrediXcan' format. |
-| **M01_covariances_correlations.py** | Build SNP (related by transcriptome model) data covariance matrices. Correlation matrices optional. |
-| **M02_variances.py** | Build SNP dosage variance. Optional, and unused by current MetaXcan pipeline |
+| **PrediXcan.py** | The original, individual-level data method to compute gene-trait associations. |
+| **M00_prerequisites.py** | Filter down individual dosage data, and convert to supported 'PrediXcan' format. Deprecated. |
+| **M01_covariances_correlations.py** | Build SNP (related by transcriptome model) data covariance matrices. Correlation matrices optional. Deprecated. |
+| **M02_variances.py** | Build SNP dosage variance. Optional, and unused by current MetaXcan pipeline. Deprecated. |
 | **M03_betas.py** | Take GWAS summary statistics in different formats, filter them to match precomputed statistics, and output GWAS' betas in a specific format supported by MetaXcan |
 | **M04_zscores.py** | Compute MetaXcan from betas (and support statistics) |
-| **Metaxcan.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py** |
+| **SPrediXcan.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py** |
 | **MetaMany.py** | Convenience wrapper for **M03_betas.py** and **M04_zscores.py**, that runs MetaXcan on a GWAS using different models and covariances sequentially. |
 | **PrediXcan.py** | Minimalistic implementation of PrediXcan that takes predicted gene expression as input. |
-| **MultiXcan.py** | Multi-Tissue PrediXcan, takes multiple gene expression files as input. |
-| **S-MultiXcan.py** | Summary-stats based Multi-Tissue PrediXcan. |
+| **MulTiXcan.py** | Multi-Tissue PrediXcan, takes multiple gene expression files as input. |
+| **SMulTiXcan.py** | Summary-stats based Multi-Tissue PrediXcan. |
 
 There are some other undocumented scripts, but their implementation is only too volatile and should be considered private. Feel free to use them anyways if they turn out to be helpful.
 
 Also, you might notice that most scripts support undocumented options. Same caveats apply.
+
+## PrediXcan.py
+
+Explained separately in this [page](https://github.com/hakyimlab/MetaXcan/wiki/Individual-level-PrediXcan:-introduction,-tutorials-and-manual).
+
+**PrediXcan.py** is a thin wrapper over **Predict.py** and **PrediXcanAssociation.py**.
+The output of **Predict.py** can be used for running **MulTiXcan.py**.
 
 ## M00_prequisites.py
 
@@ -126,7 +134,7 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 
 This script expects that the covariance file has information matching the genes and snps in the tissue transcriptome model. That is, if a tissue transcriptome model contains certain snps grouped under a gene, the covariance file should have a covariance matrix made of those same snps for that gene. Both parameters are independent, since you may have multiple covariances matching a transcriptome model, but calculated on different populations.
 
-## MetaXcan.py
+## SPrediXcan.py
 
 This script is a convenience wrapper around *M03_betas.py* and *M04_zscores.py*. It takes GWAS input data and outputs MetaXcan's association results. It has the same user interface as those scripts.
 
@@ -163,7 +171,7 @@ the tissue database where the ".db" extension is replaced by ".csv".
 
 ### MetaMany Important Note
 
-This script is based on MetaXcan.py, to run the analysis over multiple 
+This script is based on SPrediXcan.py, to run the analysis over multiple 
 tissues in serial fashion. In order for this script to work, there is a major assumption about the 
 file arrangement of the tissue databases and covariates:
 
@@ -196,39 +204,10 @@ $ MetaMany.py  \
     GTEx-2016-02-29/TW_Brain_*.DB
 ```
 
-## PrediXcan.py
-
-This script computes a gene-level association from predicted gene expression to a human trait. It supports adjusting for covariates.
-
-| **Argument** | **Description** | **Example Value** <br> **[default]**|
-| --- | --- | --- |
-| --hdf5_expression_file | Path to HDF5 File with predicted gene expressions. Format explained below | `expression/blood.hdf5` |
-| --expression_file | Path to text file (or gzip-compressed) with predicted gene expressions. Alternative to HDF5 file. Format explained below | `expression/blood.txt.gz` |
-| --input_phenos_file | Path to text file (or gzip-compressed) where one column will be used as phenotype. Format explained below. | `phenotype/my_trait.txt.gz` |
-| --covariates | Specify which covariates in the file should be used | `PC PC2 Platform EatsPizzaOrNot` | 
-| --covariates_file | Path to text file (or gzip-compressed) with covariate data. If provided, will force OLS regression. Format explained below. |
-| --input_phenos_column | Specify name of column from input file to be used as phenotype |
-| --output | Specify where where output will be saved | |
-| --verbosity | Log verbosity level. 1 is everything being logged. 10 is only high level messages, above 10 will hardly log anything. So, this is more of a -log parsimony- thing. | `10` |
-| --throw | Option to throw exception on error. I.E. output a full stack trace in case of error. |  |
-| --mode | Type of regression. Can be: `linear` or `logistic` | `linear` |
-
-A sample command is:
-
-```bash
-./PrediXcan.py \
---hdf5_expression_file data/ukbiobank/gene_expression/pred_TW_Adipose_Subcutaneous_0.5_hrc_hapmap.h5 \
---input_phenos_file data/multi_tissue/phenos.txt.gz \
---input_phenos_column height \
---output results/predixcan_height.txt \
---mode linear \
---verbosity 7 \
---throw
-```
-
 ## MulTiXcan.py
 
 This script computes a gene-level association from predicted gene expression to a human trait, using multiple studies for each gene jointly. It supports adjusting for covariates.
+It inputs predicted expression files as generated by **Predict.py** (see [PrediXcan manual](https://github.com/hakyimlab/MetaXcan/wiki/Individual-level-PrediXcan:-introduction,-tutorials-and-manual))
 
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
 | --- | --- | --- |
@@ -285,7 +264,7 @@ This script takes S-PrediXcan's results and estimates MulTiXcan association. It 
 | --gwas_folder | Name of folder containing GWAS data. All files in the folder are assumed to belong to a single study. | `data/my_gwas` |
 | --gwas_file_pattern | Pattern to recognice GWAS files in folders (in case there are extra files and you don't want them selected). | `chr.*.assoc.txt.gz` |
 | --gwas_file | Path to GWAS file; alternative to gwas_folder and gwas_pattern | `dat/my_gwas.txt.gz`| 
-| . . . | the same GWAS parsing parameters as in `MetaXcan.py` | `--zscore_column z --effect_allele_column EA --non_effect_allele_column NEA` |
+| . . . | the same GWAS parsing parameters as in `SPrediXcan.py` | `--zscore_column z --effect_allele_column EA --non_effect_allele_column NEA` |
 | --cleared_snps | SNPS to analyze. This is an alternative to providing the GWAS and parsing |  `data/hapmap_ceu.txt.gz` |
 | --regularization | Add a regularization term to the matrix diagonal, to correct for expression covariance matrix singularity. | `0.01` |
 | --cutoff_condition_number | Condition number of eigen values to use when truncating SVD components .| `30` |
