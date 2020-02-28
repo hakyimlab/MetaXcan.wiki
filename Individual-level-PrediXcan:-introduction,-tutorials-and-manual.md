@@ -80,6 +80,8 @@ This option is mostly meant for development purposes, as the PrediXcan method wi
 
 **PrediXcan.py** takes the same arguments from **PrediXcanAssociation.py** and **Predict.py**. If no prediction output is specified, the predicted transcriptome matrix will not be stored. This is disrecommended and the matrix contains useful information.
 
+All scripts support a `--throw` option: in case of error, the full software stack trace will be printed instead of a user-friendly error message.
+
 ## Text dosage format
 
 The dosage format consists of gzipped, tab separated text files without header. Each line looks like:
