@@ -19,9 +19,7 @@ This uses GWAS associations' summary statistics and a compilation of population 
 But things could be even better, so [MultiXcan](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1007889) (and its sibling S-MultiXcan for GWAS summary statistics) came into being.
 MultiXcan leverages multiple tissues simultaneously, exploiting cross-tissue QTL sharing.
 
-These are called the "PrediXcan" family of tools.
-
-These are components of the **MetaXcan Framework**, which uses molecular mechanism associations to complex traits, prioritized by complementary colocalization measures and analyses, to prioritize candidate genes, introns, or other mechanisms such as brain morphology. 
+These are called the "PrediXcan" family of tools. They are components of the **MetaXcan Framework**, which uses molecular mechanism associations to complex traits, prioritized by complementary colocalization measures and analyses, to prioritize candidate genes, introns, or other mechanisms such as brain morphology. 
 Currently we use [ENLOC](https://github.com/xqwen/integrative) as colocalization measure.
 
 # GTEx v8 models
