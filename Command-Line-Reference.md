@@ -5,7 +5,7 @@ This repository contains several scripts for running MetaXcan's computations, an
 MetaXcan supports a wild and vast of input data.
 It can work with individual level data (**PrediXcan.py**) or GWAS summary statistics (**SPrediXcan.py** through a precomputed compilation of reference LD).
 
-If you are using precomputed GWAS statistics from Im's lab (such as the ones from the [tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Command-Line-Tutorial)), you will only need to use **SPrediXcan.py** or the underlying implementations **M03_betas.py** and **M04_zscores.csv**. 
+If you are using precomputed GWAS statistics from Im's lab (such as the ones from the [tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Command-Line-Tutorial)), you will only need to use **SPrediXcan.py** or the underlying implementations **M03_betas.py** and **M04_zscores.py**. 
 If you have access to individual's dosage data in the supported formats, you can build support data or LD references more appropriate for your application.
 
 | **script** | **functionality** |
