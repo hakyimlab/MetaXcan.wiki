@@ -1,6 +1,25 @@
 # Welcome!
 
-Here you will find several articles that might help you getting up and running, or troubleshoot common issues.
+Here you will find several articles that might help you getting up and running with the PrediXcan family of tools, or troubleshoot common issues.
+
+# Introduction
+
+In the begginning, there was [PrediXcan](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4552594/).
+It allowed to integrate molecular mechanisms' information with GWAS complex traits.
+A principled way to associate genes to traits was born, and everything was good.
+
+PrediXcan relied on:
+- individual-level genotype and phenotype data
+- prediction model of a gene (or any molecular feature)
+to compute associations between genes and a phenotype.
+
+To ease application to GWAS cohorts with large sample sizes, [S-PrediXcan](https://www.ncbi.nlm.nih.gov/pubmed/29739930) was born. 
+This uses GWAS associations' summary statistics and a compilation of population LD to infer gene-trait associations without needing individual-level data. And everything was better.
+
+But things could be even better, so [MultiXcan](https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1007889) (and its sibling S-MultiXcan for GWAS summary statistics) came into being.
+MultiXcan leverages multiple tissues simultaneously, exploiting cross-tissue QTL sharing.
+
+These are called the "PrediXcan" family of tools.
 
 # GTEx v8 models
 
