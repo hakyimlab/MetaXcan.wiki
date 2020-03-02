@@ -33,7 +33,9 @@ The first option is favored, and can be achieved at the command prompt by typing
 ```PowerShell
 git clone https://github.com/hakyimlab/MetaXcan
 ```
-## MetaXcan Example
+
+## S-PrediXcan Example
+
 Download [example data](https://s3.amazonaws.com/imlab-open/Data/MetaXcan/sample_data/sample_data.tar.gz),
 into `\software` subfolder in the metaxcan folder,
 and uncompress it (for example, by using [7-zip](http://www.7-zip.org/download.html))
