@@ -1,10 +1,10 @@
 #Setting up MetaXcan and running the example
 
-MetaXcan stands on the shoulders of giants: it is built upon
-[Python 2.7](https://www.python.org/), pandas, [numpy](http://www.numpy.org/), and [scipy](http://www.scipy.org/).
+S-PrediXcan stands on the shoulders of giants: it is built upon
+[Python 3.5](https://www.python.org/), pandas, [numpy](http://www.numpy.org/), and [scipy](http://www.scipy.org/).
 The easiest way to install these prerequisites in Windows is via [Conda](http://conda.pydata.org/docs/).
 
-The following explains how to install and run MetaXcan using conda on a clean system; 
+The following explains how to install and run S-Predixcan using conda on a clean system; 
 you can skip any steps that you have completed in the past.
 
 ## Conda
@@ -17,7 +17,7 @@ If you are using **Power Shell** instead of **Command Prompt**, you need to use 
 ## Create a python environment with required libraries
 Open a **Command Prompt/Power Shell** window and execute the following commands:
 ```PowerShell
-conda create --name basic
+conda create --name basic python=3.5
 activate basic
 conda install --name basic numpy
 conda install --name basic scipy
@@ -41,7 +41,7 @@ and uncompress it (for example, by using [7-zip](http://www.7-zip.org/download.h
 You can then run it by typing the following command at the MetaXcan project folder:
 
 ```PowerShell
-python .\MetaXcan.py `
+python .\SPrediXcan.py `
 --model_db_path data\DGN-WB_0.5.db `
 --covariance data\covariance.DGN-WB_0.5.txt.gz `
 --gwas_folder data\GWAS `
