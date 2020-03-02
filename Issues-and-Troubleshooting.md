@@ -1,3 +1,8 @@
+
+# Old Issues
+
+Here we collect some old troubleshooting tips for reference purposes. This is  based on previous versions of the software and no longer apply.
+
 # Running the GUI in a Mac (a.k.a running in pyenv)
 
 Unfortunately, Apple is infamous for installing a broken sqlite3 library in Mac OS, that has caused me unmeasurable grief in several past occasions.
