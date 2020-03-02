@@ -232,7 +232,7 @@ This way, any potential ambiguity in the GWAS will  at leastconsistent with the 
 To run S-PrediXcan using MASHR-M models, you need a command like the following
 
 ```
-python $METAXCAN/MetaXcan.py \
+python $METAXCAN/SPrediXcan.py \
 --gwas_file  $OUTPUT/processed_summary_imputation/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
 --snp_column panel_variant_id --effect_allele_column effect_allele --non_effect_allele_column non_effect_allele --zscore_column zscore \
 --model_db_path $DATA/models/eqtl/mashr/mashr_Whole_Blood.db \
@@ -297,10 +297,10 @@ conda install -c bioconda pyliftover -y
 wget  https://zenodo.org/record/3657902/files/sample_data.tar?download=1
 tar -xvpf sample_data.tar\?download\=1
 rm sample_data.tar\?download\=1
-DATA=data
-GWAS_TOOLS=summary-gwas-imputation/src
-METAXCAN=MetaXcan/software
-OUTPUT=results
+export DATA=data
+export GWAS_TOOLS=summary-gwas-imputation/src
+export METAXCAN=MetaXcan/software
+export OUTPUT=results
 
 # harmonize input gWAS to our reference
 python $GWAS_TOOLS/gwas_parsing.py \
@@ -347,7 +347,7 @@ python $GWAS_TOOLS/gwas_summary_imputation_postprocess.py \
 -parsimony 7 \
 -output $OUTPUT/processed_summary_imputation_1000G/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz
 
-python $METAXCAN/MetaXcan.py \
+python $METAXCAN/SPrediXcan.py \
 --gwas_file  $OUTPUT/processed_summary_imputation_1000G/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
 --snp_column panel_variant_id --effect_allele_column effect_allele --non_effect_allele_column non_effect_allele --zscore_column zscore \
 --model_db_path $DATA/models/eqtl/mashr/mashr_Whole_Blood.db \
