@@ -1,4 +1,4 @@
-#Setting up MetaXcan and running the example
+# Setting up MetaXcan and running the example
 
 S-PrediXcan stands on the shoulders of giants: it is built upon
 [Python 3.5](https://www.python.org/), pandas, [numpy](http://www.numpy.org/), and [scipy](http://www.scipy.org/).
