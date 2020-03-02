@@ -12,6 +12,16 @@ The whole point is using a compilation of LD that is a close match to the cohort
 If you have GWAS summary-statistics from a different ancestry, the models will have decreased performance.
 Using models trained on populations closest to the GWAS study is preferred.
 
+## GTEx v8 models
+
+In the initial PrediXcan and MetaXcan implementation, we relied on Elastic Net models for gene expression.
+We later added models for other mechanisms such as splicing variation.
+In GTEx v8, we introduced a new family of prediction models called MASHR that exhibited dramatically superior performance. 
+These MASHR models use fine-mapping information and include many variants lacking an rsid, defined on hg38. To leverage this models on GWAS from older human genome releases, some pre-processing is tipycally needed.
+The choices boil down to:
+- Using Elastic Net models that are rsid-based. This is straightforward but has less power.
+- Using MASHR models that may require harmonization and imputation as explained in this [tutorial](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS).
+
 
 ## Covariance Matrix Issues
 
