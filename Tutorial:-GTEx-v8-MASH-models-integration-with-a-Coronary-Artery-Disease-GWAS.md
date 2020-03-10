@@ -200,7 +200,8 @@ The following arguments state the splitting of computation:
  * `-sub_batches 10` states that these regions must be split in 10 subsets
  * `-sub_batch 0` states that only regions in the first subset must be computed
  
- Following this example, you would have to run 220 imputation jobs (22 chromosomes x 10 sub-batches)
+Following this example, you would have to run 220 imputation jobs (22 chromosomes x 10 sub-batches). 
+The `-sub_batch` argument should take values from `[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]`, i.e. sub_batch is zero-based and 10 sub-batches are to be run.
  
  ## Imputation post-processing
  
