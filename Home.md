@@ -36,7 +36,7 @@ and [here](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-mod
 
 # Containerization example
 
-Kevin Kunzmann published a PrediXcan analysis in a containerized environment ere+(https://git.center-tbi.eu/kunzmann/impute-gene-expression). 
+Kevin Kunzmann published a PrediXcan analysis in a containerized environment [here](https://git.center-tbi.eu/kunzmann/impute-gene-expression). 
 
 # Software Release Notes
 
