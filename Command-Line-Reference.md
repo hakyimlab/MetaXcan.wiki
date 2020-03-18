@@ -100,6 +100,10 @@ It will try  to use the following (in that order) if available from the command 
 
 The outputs are gzipped text files with the fixed format read by MetaXcan. See section below.
 
+**Note**: z-score, p-value, effect size, effect size standard error are assumed to have no missing values (technically, every variant in the models should either have a value in the GWAS, or be absent)
+
+**Note**: effect size and effect size standard errorcolumns from the GWAS are to preferred over p-value and zscore, when available.
+
 *SNP*, *Effect Allele*, *Other/Reference Allele* are considered mandatory.
 
 | **Argument** | **Description** | **Example Value** <br> **[default]**|
@@ -138,10 +142,15 @@ This script holds the actual MetaXcan computation. It expects output as built fr
 
 This script expects that the covariance file has information matching the genes and snps in the tissue transcriptome model. That is, if a tissue transcriptome model contains certain snps grouped under a gene, the covariance file should have a covariance matrix made of those same snps for that gene. Both parameters are independent, since you may have multiple covariances matching a transcriptome model, but calculated on different populations.
 
+
+
 ## SPrediXcan.py
 
 This script is a convenience wrapper around *M03_betas.py* and *M04_zscores.py*. It takes GWAS input data and outputs MetaXcan's association results. It has the same user interface as those scripts.
 
+**Note**: z-score, p-value, effect size, effect size standard error are assumed to have no missing values (technically, every variant in the models should either have a value in the GWAS, or be absent).
+
+**Note**: effect size and effect size standard errorcolumns from the GWAS are to preferred over p-value and zscore, when available.
 
 ## MetaMany.py
 
