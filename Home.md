@@ -32,7 +32,11 @@ both including sQTL and eQTL models, and S-MultiXcan results.
 The *Elastic Net* models can be used just like previous GTEx v6 and v7 from [PredictDB](http://predictdb.org/).
 The MASHR-based models are biologically informed and perform better, but demand some GWAS preprocessing.
 See [here](https://github.com/hakyimlab/MetaXcan/wiki/Best-practices-for-integrating-GWAS-and-GTEX-v8-transcriptome-prediction-models) for a conceptual overview of best practices,
-and [here](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS) for a tutotial.
+and [here](https://github.com/hakyimlab/MetaXcan/wiki/Tutorial:-GTEx-v8-MASH-models-integration-with-a-Coronary-Artery-Disease-GWAS) for a tutorial.
+
+# Containerization example
+
+Kevin Kunzmann published a PrediXcan analysis in a containerized environment ere+(https://git.center-tbi.eu/kunzmann/impute-gene-expression). 
 
 # Software Release Notes
 
