@@ -35,6 +35,9 @@ We also show some examples of running predixcan.
 genotype variants can be lifted over behind the scenes from hg19 to hg38
 - If you use non-standard variants, you can provide a table mapping from your genotype variants to PrediXcan models.
 - It loads one variant at a time, so that the memory consumption is bounded by the predicted expression matrix (roughly `genotype sample size` * `number of genes` * `float size`). When using HDF5 storeage, this matrix is stored in disk so that memory is negligible.
+
+The software assumes that no genotypes are missing. In vcf's, if an allele is denoted is missing, it is counted as zero dosage of that allele.
+
 # Command line overview
 
 In the following, **mapping** refers to implemented rules to match genotype variants to model variants.
