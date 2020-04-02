@@ -106,6 +106,14 @@ Some of this script's interface should be treated as 'private' because of implem
 | `--min_maf_filter` | Optional. Ignore SNP's with frequencies below this value | `0.05` <br> [None] |
 | `--max_maf_filter` | Optional. Ignore SNP's with frequencies above this value | `0.95` <br> [None] |
 
+This script builds the covariance matrices needed at **M04_zscores.py**.
+You will run it once in a while, if ever.
+It takes input from **M00_prerequisites.py**'s output, and a genetic expression model database, such as in
+[the example data](https://uchicago.box.com/s/us7qhue3juubq66tktpogeansahxszg9).
+
+It will build the correlation matrix between SNP's in a same gene's model, for each gene, and save them
+in a gzip-compressed text file.
+
 ## M02_variances.py
 
 Nothing to see here, move along.
