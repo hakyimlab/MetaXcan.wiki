@@ -58,6 +58,35 @@ Suppported arguments are:
 | `--input_format` | Format that describes input data. Possible values are *IMPUTE* or *PrediXcan*. | `IMPUTE` <br> [`PrediXcan`] |
 | `--output_format` | Format that will be used for data output. Possible values are *IMPUTE* or *PrediXcan*. | `PrediXcan` <br> [`IMPUTE`] |
 
+This script takes extensive genotype data sets such as Thousand Genomes Haplotypes 
+([here](https://mathgen.stats.ox.ac.uk/impute/1000GP%20Phase%203%20haplotypes%206%20October%202014.html))
+allows for some filtering based on population or ID, and selects those entries
+present in hapmap2 biallelic SNP's.
+
+It supports input and output into a custom format that we call internally "PrediXcan Format". It is composed of
+gzip compressed textfiles, without headers, where each row contains:
+
+```bash
+chromosome SNP_id SNP_position reference_allele effect_allele allele_frequency ...
+# "..." stands for allele dosage data, one value per sample individual, value in [0, 2]
+```
+
+It is assumed that a "samples file" is provided, describing each sample individual's metadata, which is a plain text file
+that looks like:
+
+```bash
+ID POP GROUP SEX
+HG00096 GBR EUR male
+HG00097 GBR EUR female
+HG00099 GBR EUR female
+HG00100 GBR EUR female
+HG00101 GBR EUR male
+HG00102 GBR EUR female
+...
+```
+This script is hardly ever necessary. You might use it occasionally to reduce file sizes
+used at the covariance script step (**M01_covariances_correlations.py**).
+
 ## M01_covariances_correlations.py
 
 **This is no longer maintained and remains only for future reference.**
