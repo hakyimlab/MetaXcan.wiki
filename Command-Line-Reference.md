@@ -295,6 +295,33 @@ Example:
 --pc_condition_number 30 \
 --throw
 ``` 
+The results look like:
+
+* `gene`: a gene's id: as listed in the Tissue Transcriptome model.
+Ensemble Id for most gene model releases. Can also be a intron's id for splicing model releases.
+* `pvalue`: significance p-value of MultiXcan association
+* n_models: number of models (tissues) available for this gene
+* n_samples: number of individuals available to this gene-phenotype combination (k.e. inner join of phenotype and predictions)
+* `p_i_best`: best p-value of single-tissue S-PrediXcan association.
+* `m_i_best`: name of best single-tissue S-PrediXcan association.
+* `p_i_worst`: worst p-value of single-tissue S-PrediXcan association.
+* `m_i_worst`: name of worst single-tissue S-PrediXcan association.
+* `status`: If there was any error in the computation, it is stated here
+* `n_used`: number of independent components of variation kept among the tissues' predictions. (Synthetic independent tissues)
+* `max_eigen`: In the PCA decomposition of predicted expression, the maximum eigenvalue.
+* `min_eigen`: In the PCA decomposition of predicted expression, the minimum eigenvalue.
+* `min_eigen_kept`: In the PCA decomposition of predicted expression, the minimum eigenvalue kept (i.e. surviving SVD) 
+
+If you specify `--loadings_output`, you'll get a file specify the loadings of the PC decomposition of predicted expressions for each gene:
+* `gene`: Ensemble Id (or intron id) being analized
+* `pc`: identifier of principal component
+* `tissue`: tissue being analyzed
+* `weight`: coefficient of loading from tissues to PC
+
+If you specify `--coefficient_output`, you get a file with effect sizes for the tissues involved in each gene:
+* `param`: effect size of the PCA-regularized regression. (i.e. effect sizes of the PC components, converted to tissue-space)
+* `variable`: tissue being analyzed
+* `gene`: ensemble ID (or intron id)
 
 ## SMulTiXcan.py
 
@@ -359,24 +386,28 @@ ENSG00000060642 PIGV    0.0590186246954 19      1       0.0295433994674 Lung    
 ```
 
 where:
-* `gene`: gene id
-* `gene_name`: gene HUGO name
-* `pvalue`: p-value of S-MulTiXcan association
-* `n`: total number of single-tissue results for calculation
-* `n_indep`: number of components kept after SVD thresholding
-* `p_i_best`: best single-tissue p-value used
-* `t_i_best`: best single-tissue model used name
-* `p_i_worst`: worst single-tissue p-value used
-* `t_i_worst`: worst single-tissue model used name
-* `eigen_max`: Maximum eigenvalue in the covariance matrix
-* `eigen_min`: Minimum eigenvalue in the covariance matrix
-* `eigen_min_kept`: Minimum eigenvalue that survived thresholding
-* `z_min`: Minimum single-tissue zscore used
-* `z_max`: Maximum single-tissue zscore used
-* `z_mean`: mean of single-tissue zscores used
-* `z_sd`: standard deviation of single-tissue zscores
-* `tmi`: Trace of the `covariance matrix * inverse` product
-* `status`: Whether an error was encoutnered when computing this gene's association
+* `gene`: a gene's id: as listed in the Tissue Transcriptome model.
+Ensemble Id for most gene model releases. Can also be a intron's id for splicing model releases.
+* `gene_name`: gene name as listed by the Transcriptome Model, typically HUGO for a gene. It can also be an intron's id.
+* `pvalue`: significance p-value of S-MultiXcan association
+* `n`: number of "tissues" available for this gene
+* `n_indep`: number of independent components of variation kept among the tissues' predictions. (Synthetic independent tissues)
+* `p_i_best`: best p-value of single-tissue S-PrediXcan association.
+* `t_i_best`: name of best single-tissue S-PrediXcan association.
+* `p_i_worst`: worst p-value of single-tissue S-PrediXcan association.
+* `t_i_worst`: name of worst single-tissue S-PrediXcan association.
+* `eigen_max`: In the SVD decomposition of predicted expression correlation matrix: eigenvalue (variance explained) of the top independent component
+* `eigen_min`: In the SVD decomposition of predicted expression correlation matrix: eigenvalue (variance explained) of the last independent component
+* `eigen_min_kept`: In the SVD decomposition of predicted expression correlation matrix: eigenvalue (variance explained) of the smalles independent component that was kept.
+* `z_min`: minimum z-score among single-tissue S-Predican associations.
+* `z_max`: maximum z-score among single-tissue S-Predican associations.
+* `z_mean`: mean z-score among single-tissue S-Predican associations.
+* `z_sd`: standard deviation of the mean z-score among single-tissue S-Predican associations.
+* `tmi`: trace of `T * T'`, 
+where `T`is correlation of predicted expression levels for different tissues 
+multiplied by its SVD pseudo-inverse. 
+It is an estimate for number of indepent components of variation in predicted expresison across tissues (typically close to `n_indep`)
+* `status`: If there was any error in the computation, it is stated here
 
 # Supported File Formats
 
