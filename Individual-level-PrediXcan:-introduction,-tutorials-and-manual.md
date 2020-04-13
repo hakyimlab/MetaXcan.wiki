@@ -253,7 +253,7 @@ python3 $METAXCAN/PrediXcanAssociation.py \
 --throw
 ```
 
-# Example 4: VCF hg19-based genotype, on GTEx v8 Elastic Net Model 
+# Example 4: VCF hg19-based genotype, on GTEx v8 MASHR Model 
 
 The following example is trickier.
 It assumes a genotype  based on hg19, and we want to apply GTEx v8 mashr models.
