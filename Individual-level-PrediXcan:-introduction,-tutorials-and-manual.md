@@ -118,7 +118,7 @@ tar -xvpf predixcan_sample_data.tar
 ``` 
 ## Prerequisites
 
-In the following, we assume that you have downloaded the MetaXcan software software and all dependencies (such as Python 3.5 or later) as listed in MetaXcan's readme.
+In the following, we assume that you have downloaded the MetaXcan software software and all dependencies (such as Python 3.5 or later) as listed in MetaXcan's [readme](https://github.com/hakyimlab/metaxcan#prerequisites).
 
 For convenience we assume that the path to MetaXcan is exposed to to your environment like so:
 ```
