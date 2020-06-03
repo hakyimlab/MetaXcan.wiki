@@ -34,8 +34,9 @@ You can find a conceptual overview of best practices [here](https://github.com/h
 
 We suggest using an environment management solution like [pyenv](https://github.com/pyenv/pyenv) or [conda](https://docs.conda.io/en/latest/).
 In the following, `python` for python >3.5, in an environment with all required packages.
+We list [here](https://github.com/hakyimlab/summary-gwas-imputation/wiki) the packages needed for the imputation scripts.
 
-For an overview of *GWAS tools*, see  [here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization-And-Imputation)
+For an overview of *GWAS tools*, see  [here](https://github.com/hakyimlab/summary-gwas-imputation/wiki/GWAS-Harmonization-And-Imputation).
 
 
 # Integrating a Coronary Artery Disease data set with GTEx v8 MASHR models
