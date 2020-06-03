@@ -4,7 +4,7 @@ Here you will find several articles that might help you getting up and running w
 
 # Introduction
 
-In the begginning, there was [PrediXcan](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4552594/).
+In the beginning, there was [PrediXcan](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4552594/).
 It allowed to integrate molecular mechanisms' information with GWAS complex traits.
 A principled way to associate genes to traits was born, and everything was good.
 
