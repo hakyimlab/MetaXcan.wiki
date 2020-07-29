@@ -236,10 +236,15 @@ To run S-PrediXcan using MASHR-M models, you need a command like the following
 ```
 python $METAXCAN/SPrediXcan.py \
 --gwas_file  $OUTPUT/processed_summary_imputation/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
---snp_column panel_variant_id --effect_allele_column effect_allele --non_effect_allele_column non_effect_allele --zscore_column zscore \
+--snp_column panel_variant_id \
+--effect_allele_column effect_allele \
+--non_effect_allele_column non_effect_allele \
+--zscore_column zscore \
 --model_db_path $DATA/models/eqtl/mashr/mashr_Whole_Blood.db \
 --covariance $DATA/models/eqtl/mashr/mashr_Whole_Blood.txt.gz \
---keep_non_rsid --additional_output --model_db_snp_key varID \
+--keep_non_rsid \
+--additional_output \
+--model_db_snp_key varID \
 --throw \
 --output_file $OUTPUT/spredixcan/eqtl/CARDIoGRAM_C4D_CAD_ADDITIVE__PM__Whole_Blood.csv
 ```
@@ -256,7 +261,12 @@ python $METAXCAN/SMulTiXcan.py \
 --metaxcan_filter "CARDIoGRAM_C4D_CAD_ADDITIVE__PM__(.*).csv" \
 --metaxcan_file_name_parse_pattern "(.*)__PM__(.*).csv" \
 --gwas_file $OUTPUT/processed_summary_imputation/imputed_CARDIoGRAM_C4D_CAD_ADDITIVE.txt.gz \
---snp_column panel_variant_id --effect_allele_column effect_allele --non_effect_allele_column non_effect_allele --zscore_column zscore --keep_non_rsid --model_db_snp_key varID \
+--snp_column panel_variant_id \
+--effect_allele_column effect_allele \
+--non_effect_allele_column non_effect_allele \
+--zscore_column zscore \
+--keep_non_rsid \
+--model_db_snp_key varID \
 --cutoff_condition_number 30 \
 --verbosity 7 \
 --throw \
