@@ -156,7 +156,7 @@ The outputs are gzipped text files with the fixed format read by MetaXcan. See s
 | `--non_effect_allele_column` | Name of column holding "other/non effect" allele data. | `REFERENCE` <br> [`A2`] |
 | `--effect_allele_column` | Name of column holding effect allele data. | `EFFECT` <br> [`A1`] |
 | `--or_column` | Name of column holding Odd Ratio data. | `OR` |
-| `--beta_column` | Name of column holding beta data. | `BETA` |
+| `--beta_column` | Name of column holding beta (effect size) data. | `BETA` |
 | `--beta_sign_column` | Name of column holding sign of beta. | `direction` |
 | `--zscore_column` | Name of column holding *zscore* of beta. | `Z` |
 | `--pvalue_column` | Name of column holding *p-values* data. | `P` |
