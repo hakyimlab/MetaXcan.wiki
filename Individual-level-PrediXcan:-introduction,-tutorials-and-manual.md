@@ -85,6 +85,35 @@ This option is mostly meant for development purposes, as the PrediXcan method wi
 
 All scripts support a `--throw` option: in case of error, the full software stack trace will be printed instead of a user-friendly error message.
 
+## Predict.py Arguments
+
+Prediction models are SQLite databases with two tables, weights and extra. The weights table has columns `gene rsid varID ref_allele eff_allele weight`, where each variant has an ID with the format `chr_pos_ref_eff_build`. For example, the snp rs115095900 has variant ID chr10_101056744_G_C_b37. GTEx v8 model variants have the string `chr` in front, but some GTEx v7 models do not, so it's best to check the varID format beforehand by querying the weights table. By default, `Predict.py` predicts expression by matching the rsids in the genotype files to the rsids in the prediction model. However, for genotype files without rsids models, there are arguments that change it to varIDs.
+
+**Case 1: Same build genotype and model with rsids**
+
+The simplest case is when the genotype and prediction model variants are defined in the same build and the genotype files have rsids (Examples 1 and 2). Use the following arguments for VCF genotype files: `--model_db_path`, `--vcf_genotypes`, `--vcf_mode`, `--prediction_output`, `--prediction_summary_output`. For bgen, `--model_db_path`, `--bgen_genotypes`, `--bgen_use_rsid`, `--prediction_output`, `--prediction_summary_output`. And text dosage: `--model_db_path`, `--text_genotypes`, `--text_sample_ids`, `--prediction_output`, `--prediction_summary_output`.
+
+**Case 2: Same build genotype and model without rsids**
+
+Some VCFs have rsids, and others don't (Example 3). You can check by querying:
+```
+bcftools query -f '%ID\n' /Users/sabrinami/Desktop/1000G_test/ALL.chr1.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz | head -3
+rs367896724
+rs540431307
+rs555500075
+
+bcftools query -f '%ID\n' /Users/sabrinami/Desktop/geuvadis_test/GEUVADIS.chr1.PH1PH2_465.IMPFRQFILT_BIALLELIC_PH.annotv2.genotypes.vcf.gz  | head -3
+snp_1_10583
+snp_1_10611
+snp_1_13302
+```
+
+Or the model might have some variants without rsids, for example, the MASHR models. So the GEUVADIS genotypes and MASHR models will need to use varIDs to predict expression. The argument `--on_the_fly_mapping METADATA` builds an ID for each variant in the VCF, which can be matched to the varID in the prediction model. `--model_db_snp_key varID` specifies that the varID column, instead of rsid, should be used to match genotype variants. If both genotypes and models are in hg37, use arguments `--model_db_path`, `--model_db_snp_key varID`, `--vcf_genotypes`, `--vcf_mode`, `--on_the_fly_mapping METADATA "{}_{}_{}_{}_b37"`, `--prediction_output`, `--prediction_summary_output`. The `--on_the_fly_mapping` depends on the varID format in the model, so for MASHR models, it should be `"chr{}_{}_{}_{}_b38"`. The `--on_the_fly_mapping` argument is not necessary for text dosages, however, the `--model_db_snp_key` argument can be used depending on whether the text files have rsids or varIDs.
+
+**Case 3: Different build genotype and model**
+
+If genotypes and models are defined in different builds, there are two options. 1. Use rsids. Then the same arguments as in the **Case 1** (Examples 1 and 2) will work. Or 2. Use varIDs, in the case of genotypes without rsids or MASHR models (Example 4). The `--on_the_fly_mapping METADATA` argument should still follow the prediction model varID format, including its build. The `--liftover` argument should be the liftover chain from the genotype build to the prediction model build. So running `Predict.py` with a VCF and model in different builds should have arguments `--model_db_path`, `--model_db_snp_key varID`, `--vcf_genotypes`, `--vcf_mode`, `--on_the_fly_mapping METADATA`, `--liftover`, `--prediction_output`, `--prediction_summary_output`.
+
 ## Text dosage format
 
 The dosage format consists of gzipped, tab separated text files without header. Each line looks like:
@@ -99,7 +128,7 @@ with:
 * `MAF`: allele frequency of allele 2 (unused at the moment)
 * `id1 .. idn`: each entry is the dosage (count/probabilities of allele 2 across the chromosomes) 
 
-It generally expects a samples file, which is a headerless, space-separated file with columns: family id and individual id. Example:
+It generally expects a samples file, which is a headerless, tab-separated file with columns: family id and individual id. If there are no family ids, duplicate the individual id column. Example:
 ```
 HG00096 HG00096
 HG00097 HG00097
