@@ -121,8 +121,8 @@ The dosage format consists of gzipped, tab separated text files without header. 
 `chromosome variant_id position allele1 allele2 MAF id1 ..... idn`
 with:
 * `chromosome`: the chromosome identifier (i.e. `1`)
-* `position`: position of variant in the chromosome
 * `variant_id`: a unique string identifying the variant. It can be an rsid, it can be a string encoding properties (`chr1_123_C_T_b38`), or whatever.
+* `position`: position of variant in the chromosome
 * `allele1`: The non-effect allele (sometimes called "ancestral", or "ref" in Thousand Genomes)
 * `allele2`: effect allele (the one which dosage will be used to predict expression/splicing/etc)
 * `MAF`: allele frequency of allele 2 (unused at the moment)
