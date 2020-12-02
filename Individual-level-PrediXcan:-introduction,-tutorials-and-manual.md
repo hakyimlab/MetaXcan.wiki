@@ -332,7 +332,7 @@ python3   $METAXCAN/Predict.py \
 --vcf_mode genotyped \
 --prediction_output $RESULTS/Whole_Blood__predict.txt  \
 --prediction_summary_output $RESULTS/Whole_Blood__summary.txt \
---verbosity 1 \
+--verbosity 9 \
 --throw \
 --on_the_fly_mapping METADATA "{}_{}_{}_{}_b38" 
 ```
