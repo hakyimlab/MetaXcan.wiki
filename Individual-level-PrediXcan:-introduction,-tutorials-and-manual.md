@@ -337,4 +337,4 @@ python3   $METAXCAN/Predict.py \
 --on_the_fly_mapping METADATA "{}_{}_{}_{}_b38" 
 ```
 
-** Notice that GTEx v8 vcf file has the suffix chr in the chromosome number, so the patter should be "{}_{}_{}_{}_b38" and not "chr{}_{}_{}_{}_b38" **
+** Notice that GTEx v8 vcf file has the prefix chr in the chromosome number, so the patter should be "{}_{}_{}_{}_b38" and not "chr{}_{}_{}_{}_b38" **
