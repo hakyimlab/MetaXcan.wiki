@@ -313,3 +313,28 @@ python3 $METAXCAN/PrediXcanAssociation.py \
 --throw
 ```
 
+# Example 5: VCF hg38-based genotype (GTEx vcf), on GTEx v8 MASHR Model 
+
+```
+export PRE=/home/data/test-PrediXcan-GTEx
+export DATA=$PRE/data
+export MODEL=$PRE/models
+export RESULTS=$PRE/results/
+export METAXCAN=$PRE/repos/MetaXcan-master/software
+export VCFSMALL=$PRE/data/gtex-small-common-test.vcf.gz
+
+printf "Predict expression\n\n"
+
+python3   $METAXCAN/Predict.py \
+--model_db_path $PRE/models/gtex_v8_mashr/mashr_Whole_Blood.db \
+--model_db_snp_key varID \
+--vcf_genotypes  $VCFSMALL \
+--vcf_mode genotyped \
+--prediction_output $RESULTS/Whole_Blood__predict.txt  \
+--prediction_summary_output $RESULTS/Whole_Blood__summary.txt \
+--verbosity 1 \
+--throw \
+--on_the_fly_mapping METADATA "{}_{}_{}_{}_b38" 
+```
+
+** Notice that GTEx v8 vcf file has the suffix chr in the chromosome number, so the patter should be "{}_{}_{}_{}_b38" and not "chr{}_{}_{}_{}_b38" **
