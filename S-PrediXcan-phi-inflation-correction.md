@@ -1,13 +1,13 @@
-## software and models 
+# Software and models 
 We updated our [MetaXcan software (v0.8.0)](https://github.com/hakyimlab/MetaXcan/releases/tag/v0.8.0) to perform variance control for TWAS studies when using summary statistics. 
 First you will need download the latest release of MetaXcan, then download the [latest tissue models](https://uchicago.box.com/s/w0nzszuvuwcsznvo8x4c15o4hujqrwm7) with the phi used for variance control.
 
-## calibration requirements
+# Calibration requirements
 Next determine the sample size (N) and the heritability (h2) of your GWAS summary statistics, these two parameters together with phi are required for variance control. 
 To estimate the h2 of your GWAS summary statistics you can use [LDSC](https://github.com/bulik/ldsc) as described in their method. 
 Once you have all the required parameters you can run SPrediXcan with two new additional parameters as below;
 
-## basic example
+# Basic example
 ```{bash}
 python /MetaXcan/software/SPrediXcan.py \
   --gwas_file imputed_pgc.scz2.txt.gz \
