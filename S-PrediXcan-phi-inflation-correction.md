@@ -30,5 +30,5 @@ The output will contain the calibrated values for pvalue and zscore are in the `
 This is to allow for backward compatibility of the software and also not to break downstream pipelines which depend on the SPrediXcan results.
 The uncalibrated pvalues and zscores are at the right end of the table in `uncalibrated_pvalue` and `uncalibrated_zscore` columns respectively.
 
-**Note:** If you don't provide both the `--gwas_N` and `--gwas_h2` the tool will give you uncalibrated_pvalue and uncalibrated_zscore in the pvalue and zscore column. 
+**Note:** If you don't provide both the `--gwas_N` and `--gwas_h2` the tool will give you _uncalibrated pvalue_ and _uncalibrated zscore_ in the pvalue and zscore column. 
 For calibration to work both the parameters should be provided and used with latest models with phi parameter.  
